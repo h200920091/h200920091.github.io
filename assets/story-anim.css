@@ -1,0 +1,90 @@
+@layer st-anim {
+  .viz .spot, .viz .vlayers { display: none; }
+  .viz .wl { display: none; fill: none; stroke: var(--green); stroke-width: 2; }
+  .viz .pk { display: none; fill: var(--grey); }
+  .viz .pk.on { fill: var(--green); }
+  .viz.ge1 .pk.e-req, .viz.ge2 .pk.e3 { fill: var(--green); }
+  html[data-anim="fade"] .viz:not(.ge1) .v1,
+  html[data-anim="fade"] .viz:not(.ge2) .v2,
+  html[data-anim="fade"] .viz:not(.ge3) .v3 { transform: translateY(10px); }
+  html[data-anim="draw"] .viz .v1 { --e: clamp(0, calc(var(--t1) * (1 + var(--dn, 1) * .3) - var(--di, 0) * .3), 1); }
+  html[data-anim="draw"] .viz .v2 { --e: clamp(0, calc(var(--t2) * (1 + var(--dn, 1) * .3) - var(--di, 0) * .3), 1); }
+  html[data-anim="draw"] .viz .v3 { --e: clamp(0, calc(var(--t3) * (1 + var(--dn, 1) * .3) - var(--di, 0) * .3), 1); }
+  html[data-anim="draw"] .viz .v1, html[data-anim="draw"] .viz .v2, html[data-anim="draw"] .viz .v3 { opacity: clamp(0, calc(var(--e) * 6), 1); transition: none; }
+  html[data-anim="draw"] .viz [data-dg] { opacity: 1; }
+  html[data-anim="draw"] .viz [data-dr] { stroke-dasharray: var(--L); stroke-dashoffset: calc(var(--L) * (1 - var(--e))); transition: none; }
+  html[data-anim="draw"] .viz .nd [data-dr] { fill-opacity: clamp(0, calc((var(--e) - .6) * 4), 1); }
+  html[data-anim="draw"] .viz [data-dt], html[data-anim="draw"] .viz [data-df] { opacity: clamp(0, calc((var(--e) - .55) * 3), 1); transition: none; }
+  html[data-anim="draw"] .viz .h1[data-dt], html[data-anim="draw"] .viz .h1[data-df] { opacity: calc(clamp(0, calc((var(--e) - .55) * 3), 1) * (1 - var(--t1))); }
+  html[data-anim="draw"] .viz .h2[data-dt], html[data-anim="draw"] .viz .h2[data-df] { opacity: calc(clamp(0, calc((var(--e) - .55) * 3), 1) * (1 - var(--t2))); }
+  html[data-anim="draw"] .viz .h3[data-dt], html[data-anim="draw"] .viz .h3[data-df] { opacity: calc(clamp(0, calc((var(--e) - .55) * 3), 1) * (1 - var(--t3))); }
+  html[data-anim="draw"] .viz .e[data-dm] { mask: var(--mk); opacity: 1; }
+  html[data-anim="draw"] .viz .dm path { fill: none; stroke: #fff; stroke-width: 16; stroke-dasharray: var(--L); stroke-dashoffset: calc(var(--L) * (1 - var(--e))); transition: none; }
+  html[data-anim="wipe"] .viz .v1 { clip-path: var(--cp1); }
+  html[data-anim="wipe"] .viz .v2 { clip-path: var(--cp2); }
+  html[data-anim="wipe"] .viz .v3 { clip-path: var(--cp3); }
+  html[data-anim="wipe"] .viz .v1, html[data-anim="wipe"] .viz .v2, html[data-anim="wipe"] .viz .v3 { opacity: 1; transition: none; }
+  html[data-anim="wipe"] .viz .wl { display: inline; }
+  html[data-anim="gather"] .viz .v1 { --e: clamp(0, calc(var(--t1) * 1.45 - var(--gd, 0)), 1); }
+  html[data-anim="gather"] .viz .v2 { --e: clamp(0, calc(var(--t2) * 1.45 - var(--gd, 0)), 1); }
+  html[data-anim="gather"] .viz .v3 { --e: clamp(0, calc(var(--t3) * 1.45 - var(--gd, 0)), 1); }
+  html[data-anim="gather"] .viz .v1, html[data-anim="gather"] .viz .v2, html[data-anim="gather"] .viz .v3 {
+    --ee: calc(1 - (1 - var(--e)) * (1 - var(--e)));
+    opacity: clamp(0, calc(var(--ee) * 1.6), 1);
+    transform: translate(calc((1 - var(--ee)) * var(--gx, 0) * 1px), calc((1 - var(--ee)) * var(--gy, 0) * 1px)) rotate(calc((1 - var(--ee)) * var(--gr, 0) * 1deg));
+    transform-box: fill-box; transform-origin: center; transition: none;
+  }
+  html[data-anim="spotlight"] .viz:not(.ge1) .v1,
+  html[data-anim="spotlight"] .viz:not(.ge2) .v2,
+  html[data-anim="spotlight"] .viz:not(.ge3) .v3 { opacity: .14; }
+  html[data-anim="spotlight"] .viz .spot { display: block; }
+  .viz .spot { position: absolute; pointer-events: none; left: var(--fx, 0%); top: var(--fy, 0%); width: var(--fw, 100%); height: var(--fh, 100%); box-sizing: border-box;
+    border: 1.5px dashed var(--green); border-radius: 10px; background: color-mix(in srgb, var(--green) 7%, transparent);
+    transition: left .75s cubic-bezier(.3, .7, .2, 1), top .75s cubic-bezier(.3, .7, .2, 1), width .75s cubic-bezier(.3, .7, .2, 1), height .75s cubic-bezier(.3, .7, .2, 1), opacity .5s ease; }
+  .viz.spot-off .spot { opacity: 0; }
+  html[data-anim="camera"] .viz .vbox { overflow: hidden; border-radius: 6px; }
+  html.st-pin[data-anim="camera"] .viz .vbox { outline: 1px solid var(--rule); }
+  html[data-anim="camera"] .viz .vbox > svg { transform-origin: 0 0; transform: translate(calc(var(--cx, 0) * 1%), calc(var(--cy, 0) * 1%)) scale(var(--cz, 1)); transition: none; }
+  html[data-anim="camera"] .viz:not(.ge1) .v1,
+  html[data-anim="camera"] .viz:not(.ge2) .v2,
+  html[data-anim="camera"] .viz:not(.ge3) .v3 { transform: none; }
+  html[data-anim="flow"] .viz .pk { display: inline; }
+  html:not(.st-pin) .viz .pk { display: none; }
+  html[data-anim="layers"] .viz { perspective: 1400px; }
+  html[data-anim="layers"] .viz .vbox > svg:not(.lay) { visibility: hidden; }
+  html[data-anim="layers"] .viz .vlayers { display: block; position: absolute; inset: 0; transform-style: preserve-3d;
+    transform: rotateX(calc(36deg * (1 - var(--nv, 0)))) rotateZ(calc(-12deg * (1 - var(--nv, 0)))) scale(calc(.72 + .28 * var(--nv, 0))); }
+  html[data-anim="layers"] .viz .lw { position: absolute; inset: 0; --tl: 1; --zl: 0;
+    opacity: var(--tl); transform: translate3d(0, calc((1 - var(--tl)) * -16%), calc(var(--zl) * 1px * (1 - var(--nv, 0)))); transition: none; }
+  html[data-anim="layers"] .viz .lw[data-layer="1"] { --tl: var(--t1); --zl: 48; }
+  html[data-anim="layers"] .viz .lw[data-layer="2"] { --tl: var(--t2); --zl: 96; }
+  html[data-anim="layers"] .viz .lw[data-layer="3"] { --tl: var(--t3); --zl: 144; }
+  html[data-anim="layers"] .viz .lw::before { content: ""; position: absolute; inset: -8px; border: 1px solid var(--rule); border-radius: 10px;
+    background: color-mix(in srgb, var(--paper) 72%, transparent); opacity: calc((1 - var(--nv, 0)) * var(--tl)); }
+  html[data-anim="layers"] .viz .lay .v1, html[data-anim="layers"] .viz .lay .v2, html[data-anim="layers"] .viz .lay .v3 { opacity: 1; }
+  .viz .lw[data-layer="0"] .v1, .viz .lw[data-layer="0"] .v2, .viz .lw[data-layer="0"] .v3 { display: none; }
+  .viz .lw:not([data-layer="0"]) .lay * { visibility: hidden; }
+  .viz .lw[data-layer="1"] .lay .v1, .viz .lw[data-layer="1"] .lay .v1 *,
+  .viz .lw[data-layer="2"] .lay .v2, .viz .lw[data-layer="2"] .lay .v2 *,
+  .viz .lw[data-layer="3"] .lay .v3, .viz .lw[data-layer="3"] .lay .v3 * { visibility: visible; }
+  html[data-anim="pop"] .viz .v1, html[data-anim="pop"] .viz .v2, html[data-anim="pop"] .viz .v3 {
+    transform-box: fill-box; transform-origin: center;
+    transition: opacity .3s ease, transform .65s cubic-bezier(.3, 1.7, .5, 1), fill .45s ease, stroke .45s ease; transition-delay: calc(var(--di, 0) * 70ms); }
+  html[data-anim="pop"] .viz:not(.ge1) .v1,
+  html[data-anim="pop"] .viz:not(.ge2) .v2,
+  html[data-anim="pop"] .viz:not(.ge3) .v3 { transform: scale(.4); }
+  html[data-anim="pixels"] .viz .v1 { mask: var(--mk1); }
+  html[data-anim="pixels"] .viz .v2 { mask: var(--mk2); }
+  html[data-anim="pixels"] .viz .v3 { mask: var(--mk3); }
+  html[data-anim="pixels"] .viz .v1, html[data-anim="pixels"] .viz .v2, html[data-anim="pixels"] .viz .v3 { opacity: 1; transition: none; }
+  .viz .pxm rect { fill: #fff; fill-opacity: clamp(0, calc((var(--tt, 0) * 1.3 - var(--th, 0)) * 8), 1); transition: none; }
+  .viz .pxm.l1 { --tt: var(--t1); } .viz .pxm.l2 { --tt: var(--t2); } .viz .pxm.l3 { --tt: var(--t3); }
+  html:not(.st-pin)[data-anim] .viz .v1, html:not(.st-pin)[data-anim] .viz .v2, html:not(.st-pin)[data-anim] .viz .v3 { clip-path: none; mask: none; }
+  html:not(.st-pin)[data-anim] .viz .spot, html:not(.st-pin)[data-anim] .viz .wl { display: none; }
+  html:not(.st-pin)[data-anim="layers"] .viz .vlayers { display: none; }
+  html:not(.st-pin)[data-anim="layers"] .viz .vbox > svg:not(.lay) { visibility: visible; }
+  html:not(.st-pin)[data-anim="layers"] .viz { perspective: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viz .pk, .viz .spot, .viz .wl { display: none !important; }
+}

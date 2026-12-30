@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Howard Lin · Backend engineer</title>
+<meta name="description" content="Howard Lin, backend engineer at MEandMine. Selected work on monitoring, event pipelines and moving data systems with no downtime.">
+<link rel="canonical" href="https://h200920091.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://h200920091.github.io/">
+<meta property="og:title" content="Howard Lin · Backend engineer">
+<meta property="og:description" content="Backend engineer at MEandMine. APIs, data systems and monitoring.">
+<meta property="og:image" content="https://h200920091.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Howard Lin, backend engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="color-scheme" content="light dark">
+<script>
+(function() {
+  var d = document.documentElement, l = null, th = null;
+  d.classList.add("js");
+  try {
+    if (window.matchMedia("(min-width: 1000px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)").matches) d.classList.add("st-pin");
+  } catch (e) {}
+  d.setAttribute("data-anim", "fade");
+  try {
+    l = localStorage.getItem("pf-lang");
+    th = localStorage.getItem("pf-theme");
+  } catch (e) {}
+  if (l !== "en" && l !== "zh") l = "en";
+  d.setAttribute("data-lang", l);
+  d.setAttribute("lang", l === "zh" ? "zh-Hant" : "en");
+  if (th === "light" || th === "dark") d.setAttribute("data-theme", th);
+  var dark = th === "dark" || th !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", dark ? "#0f1113" : "#f7f7f5");
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+:root {
+  --paper: #f7f7f5;
+  --ink: #14161a;
+  --grey: #8b9098;
+  --rule: #e3e4e6;
+  --green: #17a34a;
+  --green-tint: #e3f5ea;
+  --muted: #5b616b;      
+  --green-ink: #0f7a36;  
+  --ink-hover: #000000;  
+  --on-pill: #ffffff;    
+  --font-sans: "Schibsted Grotesk", "Noto Sans TC", Inter, system-ui, -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans TC", ui-monospace, "SF Mono", Menlo, Consolas, "PingFang TC", "Microsoft JhengHei", "Liberation Mono", monospace;
+  --gl: max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  --gr: max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px));
+  --col-gap: clamp(32px, 6vw, 96px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1113; --ink: #ecedee; --grey: #6e747c; --rule: #272b30;
+    --green: #3ddc84; --green-tint: #152921; --muted: #9aa0a8; --green-ink: #6ee7a0;
+    --ink-hover: #ffffff; --on-pill: #0f1113;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1113; --ink: #ecedee; --grey: #6e747c; --rule: #272b30;
+  --green: #3ddc84; --green-tint: #152921; --muted: #9aa0a8; --green-ink: #6ee7a0;
+  --ink-hover: #ffffff; --on-pill: #0f1113;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html[data-lang="zh"] .en { display: none !important; }
+html:not([data-lang="zh"]) .zh { display: none !important; }
+html { background: var(--paper); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: transparent; color: var(--ink); font: 400 18px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: var(--green-tint); color: var(--ink); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); }
+h1, h2, h3, p { margin: 0; }
+h2 { font: 700 clamp(26px, 3vw, 40px)/1.1 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; }
+.mono { font-family: var(--font-mono); }
+.top { display: flex; align-items: center; gap: clamp(16px, 3vw, 32px); padding-top: 22px; padding-bottom: 22px; }
+.brand { margin-right: auto; font: 700 18px/1 var(--font-sans); letter-spacing: -.01em; text-decoration: none; }
+.top nav { display: flex; gap: clamp(16px, 3vw, 32px); }
+.top nav a { font: 500 14px/1 var(--font-sans); text-decoration: none; color: var(--muted); padding: 8px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+.top nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.lang { display: inline-grid; grid-auto-flow: column; padding: 2px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); }
+.lang button { all: unset; cursor: pointer; box-sizing: border-box; padding: 7px 12px; border-radius: 999px; font: 600 12.5px/1 var(--font-sans); letter-spacing: .02em; color: var(--muted); transition: background .2s, color .2s; }
+.lang button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+.lang button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+html:not(.js) .lang { display: none; }
+.theme { all: unset; cursor: pointer; box-sizing: border-box; width: 36px; height: 36px; display: inline-grid; place-items: center; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--ink); transition: background .2s, color .2s; }
+.theme:hover { background: var(--ink); color: var(--paper); }
+.theme:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.theme svg { width: 17px; height: 17px; }
+.theme .i-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme .i-sun { display: block; }
+  :root:not([data-theme="light"]) .theme .i-moon { display: none; }
+}
+:root[data-theme="dark"] .theme .i-sun { display: block; }
+:root[data-theme="dark"] .theme .i-moon { display: none; }
+html:not(.js) .theme { display: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+@media (max-width: 560px) {
+  .top { flex-wrap: wrap; row-gap: 4px; padding-bottom: 8px; }
+  .top nav { order: 3; flex-basis: 100%; gap: 22px; }
+  .lang, .theme { order: 2; }
+}
+.hero { padding-top: clamp(20px, 5vh, 64px); padding-bottom: clamp(56px, 10vh, 112px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6.4fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.eyebrow { font: 500 13px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+h1 { font: 700 clamp(46px, 5.6vw, 80px)/1.02 var(--font-sans); letter-spacing: -.034em; text-wrap: balance; }
+.lede { margin-top: 24px; max-width: 34ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; }
+.now { margin-top: 20px; max-width: 38ch; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.now::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 2px; background: var(--green); vertical-align: .08em; }
+html[data-lang="zh"] .now { max-width: 26em; line-height: 1.75; }
+.how-q { margin: 0 0 14px; font: 700 clamp(22px, 2.2vw, 30px)/1.2 var(--font-sans); letter-spacing: -.02em; }
+html[data-lang="zh"] .how-q { letter-spacing: 0; }
+.proof { margin-top: 22px; max-width: 38ch; font-size: 18px; line-height: 1.55; }
+.proof b { font: 700 .94em var(--font-mono); color: var(--green-ink); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; padding: 15px 22px; background: var(--ink); color: var(--paper); font: 600 16px/1 var(--font-sans); text-decoration: none; border-radius: 4px; transition: background .2s; }
+.btn:hover { background: var(--ink-hover); }
+.btn svg { transition: transform .25s; }
+.btn:hover svg { transform: translateY(3px); }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.ld { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+.ld.fade { animation-name: fadein; }
+.stage { --gap: clamp(28px, 8%, 72px); touch-action: pan-y; }
+.stage-head { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); font: 500 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); position: relative; z-index: 2; margin-bottom: 34px; }
+.stage-head > span { display: flex; align-items: center; gap: 10px; min-height: 20px; }
+.retired { opacity: 0; transition: opacity .4s; border: 1px solid var(--grey); border-radius: 3px; padding: 3px 6px; font-size: 10px; letter-spacing: .08em; text-transform: lowercase; color: var(--muted); }
+.is-retired .retired { opacity: 1; }
+.stage-grids { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
+.gslot { aspect-ratio: 24 / 14; width: 100%; }
+#cv { position: absolute; z-index: 1; left: -12px; top: -64px; width: calc(100% + 24px); height: calc(100% + 82px); pointer-events: none; display: block; }
+.stage-foot { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin-top: 34px; }
+.counter { font: 500 15px/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; transition: color .3s; }
+.counter b { font-weight: 800; color: var(--ink); transition: color .3s; }
+.counter.ok, .counter.ok b { color: var(--green-ink); }
+.counter .tick { display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; margin-left: .45em; opacity: 0; transition: opacity .3s; }
+.counter.ok .tick { opacity: 1; }
+.sw { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; width: 112px; padding: 3px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); font: 600 12px/1 var(--font-mono); letter-spacing: .04em; }
+.sw > span { position: relative; z-index: 1; text-align: center; padding: 8px 0; color: var(--muted); transition: color .25s; }
+.sw i { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--ink); transform: translateX(calc(var(--sw, 1) * 100%)); transition: background .3s; }
+.sw[data-on="old"] > span:first-of-type, .sw[data-on="new"] > span:last-of-type { color: var(--on-pill); }
+.sw[data-on="new"] i { background: var(--green-ink); }
+.stage-cap { margin-top: 18px; max-width: 62ch; font: 400 12.5px/1.65 var(--font-mono); color: var(--muted); }
+.linkbtn { all: unset; cursor: pointer; color: var(--ink); text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; white-space: nowrap; }
+.linkbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.work-head { padding-top: clamp(16px, 5vh, 48px); padding-bottom: clamp(28px, 6vh, 56px); }
+.sec-note { margin-top: 14px; max-width: 52ch; color: var(--muted); font-size: 16px; }
+.inner { border-top: 1px solid var(--rule); }
+.case .inner { padding-top: clamp(48px, 9vh, 104px); padding-bottom: clamp(56px, 10vh, 120px); }
+.case-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--col-gap); row-gap: 20px; grid-template-areas: "meta num" "title num" "kw num" "plain num" "det num"; align-items: start; }
+.kw { grid-area: kw; margin: -6px 0 0; font: 400 12.5px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); }
+.meta { grid-area: meta; font: 500 13px/1 var(--font-mono); letter-spacing: .1em; color: var(--muted); }
+.case h3 { grid-area: title; font: 700 clamp(26px, 2.9vw, 40px)/1.1 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; }
+.num { grid-area: num; align-self: center; container-type: inline-size; padding-top: 22px; }
+.plain { grid-area: plain; max-width: 46ch; text-wrap: pretty; overflow-wrap: break-word; }
+.case details { grid-area: det; }
+@media (max-width: 860px) {
+  .case-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "meta" "title" "kw" "num" "plain" "det"; row-gap: 18px; }
+  .num { padding-top: 12px; padding-bottom: 4px; }
+}
+.pair { display: flex; align-items: center; gap: .26em; font-family: var(--font-mono); font-weight: 800; font-size: clamp(38px, 8vw, 84px); line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@supports (width: 1cqw) { .pair { font-size: clamp(36px, 13.4cqw, 112px); } }
+.pair .nb { position: relative; color: var(--grey); }
+.pair .na { color: var(--ink); }
+.pair .arr { flex: none; width: .6em; height: .6em; color: var(--green); }
+.pair small { font-size: .34em; font-weight: 700; letter-spacing: .02em; margin-left: .3em; }
+.cap { margin-top: 16px; font: 500 13px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ledger { display: grid; }
+.ledger .r { display: flex; align-items: baseline; gap: .4em; padding-top: .08em; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; padding-top: 0; }
+.ledger b { min-width: 1.1ch; font-family: var(--font-mono); font-weight: 800; font-size: clamp(44px, 9vw, 80px); line-height: 1.04; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+@supports (width: 1cqw) { .ledger b { font-size: clamp(44px, 14cqw, 116px); } }
+.ledger .r > span { font: 500 clamp(13px, 3.4cqw, 17px)/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.ledger .r:last-child b { color: var(--green); }
+.js .num[data-static] .na { opacity: 0; transform: translateX(-.22em); transition: opacity .6s ease .35s, transform .6s cubic-bezier(.2, .7, .2, 1) .35s; }
+.js .num[data-static].in .na { opacity: 1; transform: none; }
+details { margin-top: 6px; }
+summary { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; padding: 10px 0; list-style: none; font: 500 12.5px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+summary::-webkit-details-marker { display: none; }
+summary .ic { position: relative; width: 14px; height: 14px; flex: none; }
+summary .ic::before, summary .ic::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; background: currentColor; transition: transform .25s; }
+summary .ic::after { transform: rotate(90deg); }
+details[open] summary .ic::after { transform: rotate(0); }
+.tech { margin-top: 6px; padding-left: 18px; border-left: 2px solid var(--rule); font-size: 15.5px; line-height: 1.65; color: var(--muted); max-width: 62ch; overflow-wrap: break-word; text-wrap: pretty; animation: fadein .35s ease; }
+.tech p + p { margin-top: 8px; }
+.tags { margin-top: 12px; font: 400 12px/1.6 var(--font-mono); letter-spacing: .02em; color: var(--muted); }
+.row .inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--col-gap); row-gap: 24px; padding-top: clamp(40px, 7vh, 80px); padding-bottom: clamp(48px, 9vh, 104px); }
+@media (max-width: 860px) { .row .inner { grid-template-columns: minmax(0, 1fr); } }
+.small-name { margin-top: 14px; font: 500 12px/1.4 var(--font-mono); letter-spacing: .08em; color: var(--muted); }
+.also-item { padding: 24px 0; border-top: 1px solid var(--rule); }
+.also-item:first-child { padding-top: 0; border-top: 0; }
+.also-item h3 { font: 700 22px/1.2 var(--font-sans); letter-spacing: -.01em; margin-bottom: 8px; }
+.also-item p { max-width: 46ch; }
+.also-item p.tech { max-width: 62ch; }
+.about-lead { font-size: clamp(19px, 1.9vw, 24px); line-height: 1.5; max-width: 36ch; text-wrap: pretty; }
+.how { margin-top: 34px; max-width: 40em; }
+.how-h { margin: 0 0 12px; font: 500 12px/1.9 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.how ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.how li { position: relative; padding-left: 24px; font-size: 16px; line-height: 1.6; }
+.how li::before { content: ""; position: absolute; left: 0; top: .5em; width: 9px; height: 9px; border-radius: 2px; background: var(--green); }
+html[data-lang="zh"] .how-h { font-size: 13px; letter-spacing: .06em; }
+html[data-lang="zh"] .how li { line-height: 1.75; }
+.facts { margin: 36px 0 0; display: grid; gap: 22px; }
+.facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
+.facts dt { font: 500 12px/1.9 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; font-size: 16px; line-height: 1.6; max-width: 52ch; }
+.ext { display: inline-flex; align-items: center; gap: 4px; }
+.ext svg { width: 11px; height: 11px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.contact-lead { font: 700 clamp(26px, 3.2vw, 44px)/1.1 var(--font-sans); letter-spacing: -.025em; text-wrap: balance; max-width: 18ch; }
+.email-row { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.email { font: 500 clamp(16px, 1.7vw, 20px)/1.2 var(--font-mono); word-break: break-all; }
+.copy { cursor: pointer; font: 600 13px/1 var(--font-sans); padding: 10px 16px; border: 1px solid var(--ink); border-radius: 4px; background: transparent; color: var(--ink); transition: background .2s, color .2s; }
+.copy:hover { background: var(--ink); color: var(--paper); }
+a.email { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.c-links { margin-top: 14px; }
+.copied { flex-basis: 100%; min-height: 1.4em; font: 400 12.5px/1.4 var(--font-mono); color: var(--green-ink); }
+.foot { padding-bottom: 124px; }
+.foot .inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding-top: 26px; font: 400 12px/1.6 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
+.foot a { text-underline-offset: .2em; }
+.ph { display: inline-block; } 
+html[data-lang="zh"] body { line-height: 1.7; line-break: strict; }
+html[data-lang="zh"] h1 { font-size: clamp(44px, 5.4vw, 76px); line-height: 1.18; letter-spacing: 0; }
+html[data-lang="zh"] .lede { max-width: 24em; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.8; }
+html[data-lang="zh"] h2 { letter-spacing: 0; line-height: 1.25; }
+html[data-lang="zh"] .case h3 { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.3; letter-spacing: 0; }
+html[data-lang="zh"] .also-item h3 { letter-spacing: 0; line-height: 1.35; }
+html[data-lang="zh"] .proof { max-width: 26em; line-height: 1.7; }
+html[data-lang="zh"] .sec-note { max-width: 34em; }
+html[data-lang="zh"] .plain, html[data-lang="zh"] .also-item p { max-width: 30em; }
+html[data-lang="zh"] .tech { max-width: 34em; font-size: 15px; line-height: 1.8; }
+html[data-lang="zh"] .about-lead { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.75; max-width: 30em; }
+html[data-lang="zh"] .facts dd { max-width: 36em; line-height: 1.7; }
+html[data-lang="zh"] .contact-lead { max-width: 13em; letter-spacing: 0; line-height: 1.25; }
+html[data-lang="zh"] .eyebrow, html[data-lang="zh"] .stage-head, html[data-lang="zh"] .cap, html[data-lang="zh"] .meta, html[data-lang="zh"] summary,
+html[data-lang="zh"] .facts dt, html[data-lang="zh"] .ledger .r > span, html[data-lang="zh"] .counter { letter-spacing: .06em; }
+html[data-lang="zh"] .stage-head, html[data-lang="zh"] .facts dt { font-size: 13px; }
+html[data-lang="zh"] summary { font-size: 14px; }
+html[data-lang="zh"] .cap { font-size: 14px; line-height: 1.5; }
+html[data-lang="zh"] .stage-cap { font-size: 13px; line-height: 1.75; }
+html[data-lang="zh"] .retired { font-style: normal; font-size: 11px; }
+html[data-lang="zh"] .small-name { letter-spacing: .04em; }
+html[data-lang="zh"] .foot .inner { letter-spacing: .02em; }
+.js .rv { opacity: 0; transform: translateY(14px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js .rv.in { opacity: 1; transform: none; }
+@media (min-width: 901px) {
+  .hero { min-height: min(1040px, calc(100svh - 74px)); display: flex; align-items: center; }
+}
+html:not(.js) .stage { display: none; }
+html:not(.js) .hero-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .stage { max-width: 640px; }
+  .proof { max-width: 44ch; }
+  .lede { max-width: 40ch; }
+  html[data-lang="zh"] .proof { max-width: 26em; }
+  html[data-lang="zh"] .lede { max-width: 26em; }
+}
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  .stage-head { font-size: 11px; margin-bottom: 26px; }
+  html[data-lang="zh"] .stage-head { font-size: 12px; }
+  .stage-foot { margin-top: 26px; }
+  .counter { font-size: 14px; }
+  .facts > div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ld, .tech { animation: none; }
+  .js .rv { opacity: 1; transform: none; transition: none; }
+  .js .num[data-static] .na { opacity: 1; transform: none; transition: none; }
+  .btn svg, .sw i, .sw > span, .counter, .retired, .lang button, .theme { transition: none; }
+}
+.ab .inner { align-items: start; }
+.ab-left { min-width: 0; }
+.ab-left .about-lead { margin-top: 28px; }
+.ab-right { min-width: 0; padding-top: 12px; }
+.ab-right .how-h { margin-bottom: 18px; }
+.bg-list { list-style: none; margin: 0; padding: 0; }
+.bg-item { position: relative; padding: 0 0 30px 40px; transition-delay: var(--rd, 0s); }
+.bg-item:last-child { padding-bottom: 0; }
+.bg-item::before { content: ""; position: absolute; left: 0; top: 3px; width: 14px; height: 14px; border-radius: 3px; border: 2px solid var(--grey); background: var(--paper); }
+.bg-item.cur::before { background: var(--green); border-color: var(--green); }
+.bg-item:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 23px; bottom: -1px; width: 2px; background: var(--rule); }
+.st-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 20px; margin-bottom: 8px; }
+.st-tag { padding: 4px 6px; border: 1px solid var(--grey); border-radius: 3px; font: 600 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.bg-item.cur .st-tag { border-color: var(--green); color: var(--green-ink); }
+.st-when { font: 500 12.5px/1.4 var(--font-mono); letter-spacing: .04em; color: var(--muted); }
+.st-now { padding: 4px 7px; border-radius: 3px; background: var(--green-tint); color: var(--green-ink); font: 600 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.st-t { font-size: 17px; line-height: 1.4; font-weight: 600; max-width: 34em; text-wrap: balance; }
+.st-d { margin-top: 4px; font-size: 16px; line-height: 1.6; max-width: 40em; text-wrap: pretty; }
+.st-tools { margin-top: 10px; max-width: 46em; font: 400 12.5px/1.7 var(--font-mono); letter-spacing: .01em; color: var(--muted); }
+html[data-lang="zh"] .st-tag { font-size: 12px; letter-spacing: .08em; }
+html[data-lang="zh"] .st-when { letter-spacing: .06em; }
+html[data-lang="zh"] .st-now { font-size: 12px; letter-spacing: .08em; }
+html[data-lang="zh"] .st-t { line-height: 1.5; }
+html[data-lang="zh"] .st-d { line-height: 1.75; }
+@media (max-width: 860px) {
+  .ab-right { padding-top: 6px; }
+}
+@media (max-width: 520px) {
+  .bg-item { padding-left: 34px; padding-bottom: 24px; }
+  .st-t { font-size: 16.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viz g, .viz path, .viz rect, .viz text, .viz circle { transition: none !important; }
+  .viz .e { animation: none; }
+  .rp { transition: none; }
+}
+</style>
+<link rel="stylesheet" href="assets/story.css">
+<link rel="stylesheet" href="assets/story-anim.css">
+<style>
+.sc .meta, .sc .kw, .sc .plain, .sc .num { grid-area: auto; }
+.sc .num { padding-top: 0; align-self: auto; }
+.sc .kw { margin: 0; }
+.sc-h { font: 700 clamp(26px, 2.9vw, 40px)/1.1 var(--font-sans); letter-spacing: -.02em; text-wrap: balance; }
+html[data-lang="zh"] .sc-h { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.3; letter-spacing: 0; }
+.sc .plain { max-width: 46ch; text-wrap: pretty; overflow-wrap: break-word; }
+html[data-lang="zh"] .sc .plain { max-width: 30em; }
+.sc .pl { white-space: nowrap; }
+.now.intro { color: var(--ink); max-width: 44ch; text-wrap: pretty; }
+.now.intro::before { display: none; }
+html[data-lang="zh"] .now.intro { max-width: 25em; }
+.hn-list { border-top: 1px solid var(--rule); }
+.hn-item { border-bottom: 1px solid var(--rule); }
+.hn-item summary { display: flex; width: 100%; justify-content: space-between; gap: 20px; padding: 22px 0; font: 700 clamp(18px, 1.7vw, 22px)/1.25 var(--font-sans); letter-spacing: -.01em; text-transform: none; }
+html[data-lang="zh"] .hn-item summary { font-size: clamp(18px, 1.7vw, 22px); letter-spacing: 0; line-height: 1.4; }
+.hn-item summary .ic { color: var(--muted); transition: color .2s; }
+.hn-item summary:hover .ic, .hn-item[open] summary .ic { color: var(--ink); }
+.hn-item .tech { margin: 0 0 26px; }
+.st-stage { display: block; }
+html.st-pin .st-stage { display: flex; align-items: center; }
+html.st-pin .st-stage > .sc, html.st-pin .st-stage > .wrap { width: 100%; }
+html.st-pin .sc .pair { font-size: clamp(36px, 11cqw, 96px); }
+html.st-pin .sc .ledger b { font-size: clamp(40px, 9cqw, 68px); }
+.sc .ledger .r > span { font-size: clamp(12px, 3.2cqw, 16px); }
+.sc-grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 26px; padding: clamp(36px, 7vh, 80px) 0 clamp(8px, 3vh, 24px); }
+@media (min-width: 861px) { .sc-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--col-gap); align-items: center; } }
+.sc-left { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.sc-right { display: grid; gap: 18px; align-content: center; min-width: 0; }
+html.st-pin .sc-grid { padding: 0 0 72px; }
+html.st-pin .sc-right { gap: 14px; }
+html.st-pin .sc .vbox { --vmax: 36; }
+</style>
+</head>
+<body>
+<div class="top-bar"><header class="wrap top">
+  <a class="brand" href="#top">Howard Lin</a>
+  <nav aria-label="Primary">
+    <a href="#work"><span class="en">Work</span><span class="zh" lang="zh-Hant">作品</span></a>
+    <a href="#about"><span class="en">About</span><span class="zh" lang="zh-Hant">關於</span></a>
+    <a href="#contact"><span class="en">Contact</span><span class="zh" lang="zh-Hant">聯絡</span></a>
+  </nav>
+  <div class="lang" role="radiogroup" aria-label="Language / 語言">
+    <button type="button" role="radio" data-set="zh" aria-checked="false" lang="zh-Hant">中文</button>
+    <button type="button" role="radio" data-set="en" aria-checked="true" lang="en">EN</button>
+  </div>
+  <button type="button" class="theme" id="theme" aria-label="Switch to dark mode">
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.8v2.4M12 19.8v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M1.8 12h2.4M19.8 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+  </button>
+</header></div>
+<main id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <marker id="vz-ah-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk-g" d="M1.5 1.5 8.5 5 1.5 8.5z"/></marker>
+  <marker id="vz-ah-n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk-n" d="M1.5 1.5 8.5 5 1.5 8.5z"/></marker>
+</defs></svg>
+  <section class="hero" aria-labelledby="claim">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow ld" style="--d:.05s"><span class="en">Backend engineer</span><span class="zh" lang="zh-Hant">後端工程師</span></p>
+        <h1 id="claim" class="ld" style="--d:.12s">Howard Lin</h1>
+        <p class="now intro ld" style="--d:.3s"><span class="en">I build APIs, data systems and monitoring at MEandMine.</span><span class="zh" lang="zh-Hant">目前任職於 MEandMine，負責 API、資料系統和監控。</span></p>
+        <a class="btn ld" style="--d:.42s" href="#work"><span class="en">Selected work</span><span class="zh" lang="zh-Hant">精選作品</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg>
+        </a>
+      </div>
+      <div class="stage ld fade" id="stage" style="--d:.15s" role="group" aria-label="Animation of a cutover: 336 rows are copied from the old system to the new one and each is verified" data-aria-en="Animation of a cutover: 336 rows are copied from the old system to the new one and each is verified" data-aria-zh="切換示意動畫：336 筆資料從舊系統複製到新系統，每一筆都經過驗證">
+        <div class="stage-head" aria-hidden="true">
+          <span><span class="en">Old system</span><span class="zh" lang="zh-Hant">舊系統</span> <em class="retired"><span class="en">retired</span><span class="zh" lang="zh-Hant">已退役</span></em></span>
+          <span><span class="en">New system</span><span class="zh" lang="zh-Hant">新系統</span></span>
+        </div>
+        <div class="stage-grids" id="grids">
+          <div class="gslot" id="gOld"></div>
+          <div class="gslot" id="gNew"></div>
+          <canvas id="cv" aria-hidden="true"></canvas>
+        </div>
+        <div class="stage-foot">
+          <span class="counter ok" id="counter" aria-hidden="true"><b id="n">336</b> / 336 <span class="en">rows match</span><span class="zh" lang="zh-Hant">筆一致</span><svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg></span>
+          <span class="sw" id="sw" data-on="new" aria-hidden="true"><i></i><span><span class="en">old</span><span class="zh" lang="zh-Hant">舊</span></span><span><span class="en">new</span><span class="zh" lang="zh-Hant">新</span></span></span>
+        </div>
+        <p class="stage-cap"><span class="en">From a real project: old and new ran side by side for 7 days, and all 336 rows matched.</span><span class="zh" lang="zh-Hant">實際案例：新舊系統並行 7 天，336 筆資料全部一致。</span> <button type="button" class="linkbtn" id="replay"><span class="en">Replay the cutover</span><span class="zh" lang="zh-Hant">重播切換</span></button></p>
+      </div>
+    </div>
+  </section>
+<section id="work" aria-labelledby="work-h" data-story>
+<div class="wrap work-head">
+      <h2 id="work-h" class="rv"><span class="en">Selected work</span><span class="zh" lang="zh-Hant">精選作品</span></h2>
+      <p class="sec-note rv"><span class="en">Four projects from 2025 and 2026, all on the same platform.</span><span class="zh" lang="zh-Hant"><span class="ph">2025 到 2026 年的四個專案，</span><span class="ph">都在同一個平台上。</span></span></p>
+    </div>
+<div data-track style="--tot:4.5;--xf:.15"><div data-stage class="st-stage"><article class="sc  ge1 ge2 ge3" id="c0" data-steps="4" data-w="4.5" aria-labelledby="c0-h"><div class="wrap"><div class="sc-grid"><div class="sc-left"><span class="meta"><span class="en">2025 to 2026</span><span class="zh" lang="zh-Hant">2025 至 2026</span></span><h3 id="c0-h" class="sc-h"><span class="en">Built monitoring and alerting from scratch</span><span class="zh" lang="zh-Hant">從零建立監控與告警</span></h3><p class="kw">Grafana · Cloud Monitoring · log-based metrics · Slack</p><p class="plain "><span class="en">I led the whole Grafana setup. When I joined, there were no custom dashboards and no alerts. I built 11 dashboards and 30 alerts from scratch, covering the API, databases, scheduled jobs and data consistency. Each alert goes to the Slack channel that matches its severity.</span><span class="zh" lang="zh-Hant">我主導了整個 Grafana 的架設。剛加入時，上面沒有任何自訂儀表板，也沒有告警。我從零建了 11 個儀表板和 30 條告警，涵蓋 API、資料庫、排程工作和資料一致性，並依嚴重程度通知到不同的 Slack 頻道。</span></p></div><div class="sc-right"><div class="vcard"><div class="viz ge1 ge2 ge3" aria-hidden="true" data-vb="0 0 640 290" data-focus='[[8,10,404,272],[14,30,376,92],[14,28,622,230],[14,194,382,70]]'><div class="vbox" style="--ar:2.2069"><svg viewBox="0 0 640 290" focusable="false" aria-hidden="true">              <text class="sub" x="12" y="15">Grafana</text>
+              <rect class="gfr" x="8" y="22" width="392" height="254" rx="10"/>
+              <g class="pnl v1" style="--k:0"><rect x="22" y="38" width="112" height="74" rx="6"/><text class="sub" x="32" y="57">API</text><path class="ln" d="M32 98 L48 90 L64 94 L82 80 L100 88 L124 72"/></g>
+              <g class="pnl v1" style="--k:1"><rect x="146" y="38" width="112" height="74" rx="6"/><text class="sub en" x="156" y="57">databases</text><text class="sub zh" lang="zh-Hant" x="156" y="57">資料庫</text><path class="ln" d="M156 92 L176 92 L192 80 L210 94 L228 82 L248 86"/></g>
+              <g class="pnl v1" style="--k:2"><rect x="270" y="38" width="112" height="74" rx="6"/><text class="sub en" x="280" y="57">cache</text><text class="sub zh" lang="zh-Hant" x="280" y="57">快取</text><path class="ln" d="M280 84 L298 96 L316 86 L334 90 L352 76 L372 82"/></g>
+              <text class="sub en" x="22" y="138">alerts</text><text class="sub zh" lang="zh-Hant" x="22" y="138">告警</text>
+              <g class="al"><rect style="--k:0" x="22" y="146" width="14" height="14" rx="3"/><rect style="--k:1" x="22" y="170" width="14" height="14" rx="3"/><rect style="--k:2" x="46" y="146" width="14" height="14" rx="3"/><rect style="--k:3" x="46" y="170" width="14" height="14" rx="3"/><rect style="--k:4" x="70" y="146" width="14" height="14" rx="3"/><rect style="--k:5" x="70" y="170" width="14" height="14" rx="3"/><rect style="--k:6" x="94" y="146" width="14" height="14" rx="3"/><rect style="--k:7" x="94" y="170" width="14" height="14" rx="3"/><rect style="--k:8" x="118" y="146" width="14" height="14" rx="3"/><rect style="--k:9" x="118" y="170" width="14" height="14" rx="3"/><rect style="--k:10" x="142" y="146" width="14" height="14" rx="3"/><rect style="--k:11" x="142" y="170" width="14" height="14" rx="3"/><rect style="--k:12" x="166" y="146" width="14" height="14" rx="3"/><rect style="--k:13" x="166" y="170" width="14" height="14" rx="3"/><rect style="--k:14" x="190" y="146" width="14" height="14" rx="3"/><rect style="--k:15" x="190" y="170" width="14" height="14" rx="3"/><rect style="--k:16" x="214" y="146" width="14" height="14" rx="3"/><rect style="--k:17" x="214" y="170" width="14" height="14" rx="3"/><rect style="--k:18" x="238" y="146" width="14" height="14" rx="3"/><rect style="--k:19" x="238" y="170" width="14" height="14" rx="3"/><rect style="--k:20" x="262" y="146" width="14" height="14" rx="3"/><rect style="--k:21" x="262" y="170" width="14" height="14" rx="3"/><rect style="--k:22" x="286" y="146" width="14" height="14" rx="3"/><rect style="--k:23" x="286" y="170" width="14" height="14" rx="3"/><rect style="--k:24" x="310" y="146" width="14" height="14" rx="3"/><rect style="--k:25" x="310" y="170" width="14" height="14" rx="3"/><rect style="--k:26" x="334" y="146" width="14" height="14" rx="3"/><rect style="--k:27" x="334" y="170" width="14" height="14" rx="3"/><rect style="--k:28" x="358" y="146" width="14" height="14" rx="3"/><rect style="--k:29" x="358" y="170" width="14" height="14" rx="3"/></g>
+              <text class="tag v2 en" x="561" y="42" text-anchor="middle">by severity</text><text class="tag v2 zh" lang="zh-Hant" x="561" y="42" text-anchor="middle">依嚴重度</text>
+              <path class="e on v2" d="M402 149 C444 149 448 77 490 77"/>
+              <path class="e on v2" d="M402 149 H490"/>
+              <path class="e on v2" d="M402 149 C444 149 448 221 490 221"/>
+              <g class="nd ch v2"><rect x="494" y="51" width="134" height="52" rx="8"/><rect class="sv on" x="506" y="73.5" width="7" height="7" rx="2"/><rect class="sv on" x="517" y="73.5" width="7" height="7" rx="2"/><rect class="sv on" x="528" y="73.5" width="7" height="7" rx="2"/><text x="582" y="82" text-anchor="middle">Slack</text></g>
+              <g class="nd ch v2"><rect x="494" y="123" width="134" height="52" rx="8"/><rect class="sv on" x="506" y="145.5" width="7" height="7" rx="2"/><rect class="sv on" x="517" y="145.5" width="7" height="7" rx="2"/><rect class="sv off" x="528" y="145.5" width="7" height="7" rx="2"/><text x="582" y="154" text-anchor="middle">Slack</text></g>
+              <g class="nd ch v2"><rect x="494" y="195" width="134" height="52" rx="8"/><rect class="sv on" x="506" y="217.5" width="7" height="7" rx="2"/><rect class="sv off" x="517" y="217.5" width="7" height="7" rx="2"/><rect class="sv off" x="528" y="217.5" width="7" height="7" rx="2"/><text x="582" y="226" text-anchor="middle">Slack</text></g>
+              <text class="tag v3 en" x="22" y="212">noise</text><text class="tag v3 zh" lang="zh-Hant" x="22" y="212">噪音</text>
+              <g class="old v3"><rect x="22" y="220" width="106" height="30" rx="6"/><text class="sub en" x="75" y="239" text-anchor="middle">job failed</text><text class="sub zh" lang="zh-Hant" x="75" y="239" text-anchor="middle">job 失敗</text><path class="strike" d="M32 235 H118"/></g>
+              <text class="tag v3 r1 en" x="160" y="212">rules on consequences</text><text class="tag v3 r1 zh" lang="zh-Hant" x="160" y="212">針對後果的規則</text>
+              <path class="e on v3 r1" d="M132 235 H156"/>
+              <g class="nd rl v3 r1"><rect x="160" y="220" width="104" height="30" rx="6"/><text class="en" x="212" y="239" text-anchor="middle">event lost</text><text class="zh" lang="zh-Hant" x="212" y="239" text-anchor="middle">事件遺失</text></g>
+              <g class="nd rl v3 r2"><rect x="272" y="220" width="112" height="30" rx="6"/><text class="en" x="328" y="239" text-anchor="middle">queue stuck</text><text class="zh" lang="zh-Hant" x="328" y="239" text-anchor="middle">佇列卡太久</text></g>
+            </svg></div><span class="illus"><span class="en">Illustration</span><span class="zh" lang="zh-Hant">示意</span></span></div></div><ol class="steps "><li data-n="0"><span class="en">At the start, Grafana has no custom dashboards and no alerts.</span><span class="zh" lang="zh-Hant"><span class="ph">一開始，</span><span class="ph">Grafana 上沒有自訂儀表板，</span><span class="ph">也沒有任何告警。</span></span></li><li data-n="1"><span class="en">First come dashboards for the API, the databases and the cache.</span><span class="zh" lang="zh-Hant"><span class="ph">先為 API、資料庫和快取</span><span class="ph">建立儀表板。</span></span></li><li data-n="2"><span class="en">Alerts are sorted by severity into three Slack channels.</span><span class="zh" lang="zh-Hant"><span class="ph">告警依嚴重程度，</span><span class="ph">分送到三個 Slack 頻道。</span></span></li><li data-n="3"><span class="en">One noisy alert is replaced by rules on consequences, such as an event lost or a queue stuck too long.</span><span class="zh" lang="zh-Hant"><span class="ph">把一條太吵的告警，</span><span class="ph">換成只看實際後果的規則，</span><span class="ph">例如事件遺失</span><span class="ph">或佇列卡太久。</span></span></li></ol><div class="prog" aria-hidden="true"><span class="pl"><span class="en">Step</span><span class="zh" lang="zh-Hant">步驟</span> <b class="pn">1</b> / 4</span><span class="sqs"><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i></span><span class="hint"><span class="en">Keep scrolling</span><span class="zh" lang="zh-Hant">繼續往下捲</span> &darr;</span></div><div class="num" role="img" aria-label="From 0 to 30 backend alerts in Grafana" data-aria-en="From 0 to 30 backend alerts in Grafana" data-aria-zh="Grafana 的後端告警從 0 條增加到 30 條"><div class="pair" aria-hidden="true">
+            <span class="nb">0</span>
+            <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 5.5 20.5 12 14 18.5"/></svg>
+            <span class="na" data-nfrom="0" data-nto="30" data-ndec="0">30</span>
+          </div>
+          <p class="cap" aria-hidden="true"><span class="en">backend alerts in Grafana</span><span class="zh" lang="zh-Hant">Grafana 的後端告警數</span></p></div></div></div></div></article></div></div>
+<div data-track style="--tot:3.5;--xf:.15"><div data-stage class="st-stage"><article class="sc  ge1 ge2" id="c1" data-steps="3" data-w="3.5" aria-labelledby="c1-h"><div class="wrap"><div class="sc-grid"><div class="sc-left"><span class="meta">2026</span><h3 id="c1-h" class="sc-h"><span class="en">Stopped analytics stalls from slowing the API</span><span class="zh" lang="zh-Hant"><span class="ph">讓 API 不再被</span><span class="ph">分析資料庫拖慢</span></span></h3><p class="kw">GCP Pub/Sub · PostgreSQL · ClickHouse · outbox pattern</p><p class="plain "><span class="en">I moved analytics writes out of the user’s request and into the background. Before, one stalled analytics database slowed the whole API. Now it can stall without affecting users. Processing events in batches also cut database operations per event by about 99%.</span><span class="zh" lang="zh-Hant">我把寫入分析資料庫的工作移到背景執行，使用者的請求不必再等它完成。以前分析資料庫一卡住，整個 API 就跟著變慢；現在就算它卡住，使用者也不受影響。改成批次處理後，每筆事件的資料庫操作也減少了約 99%。</span></p></div><div class="sc-right"><div class="vcard"><div class="viz ge1 ge2" aria-hidden="true" data-vb="0 64 640 128" data-focus='[[0,76,640,112],[84,84,380,80],[310,84,320,80]]'><div class="vbox" style="--ar:5.0000"><svg viewBox="0 64 640 128" focusable="false" aria-hidden="true">              <g class="rq"><rect x="10" y="96" width="12" height="12" rx="3"/><rect x="10" y="119" width="12" height="12" rx="3"/><rect x="10" y="142" width="12" height="12" rx="3"/></g>
+              <g class="pile h1"><rect x="50" y="92" width="8" height="8" rx="2"/><rect x="62" y="92" width="8" height="8" rx="2"/><rect x="50" y="103" width="8" height="8" rx="2"/><rect x="62" y="103" width="8" height="8" rx="2"/></g>
+              <text class="sub en" x="2" y="180">requests</text><text class="sub zh" lang="zh-Hant" x="2" y="180">請求</text>
+              <path class="e e-req slow" d="M32 125H88"/>
+              <path class="e e-direct slow h1" d="M190 125H516"/>
+              <g class="nd"><rect x="92" y="93" width="96" height="64" rx="8"/><text x="140" y="130" text-anchor="middle">API</text></g>
+              <path class="e on e1 v1" d="M190 125H220"/>
+              <g class="nd v1"><rect x="224" y="93" width="96" height="64" rx="8"/><text class="en" x="272" y="118" text-anchor="middle">outbox</text><text class="en" x="272" y="135" text-anchor="middle">table</text><text class="zh" lang="zh-Hant" x="272" y="130" text-anchor="middle">暫存表</text></g>
+              <path class="e on e2 v1" d="M322 125H352"/>
+              <g class="nd v1"><rect x="356" y="93" width="96" height="64" rx="8"/><text class="en" x="404" y="118" text-anchor="middle">message</text><text class="en" x="404" y="135" text-anchor="middle">queue</text><text class="zh" lang="zh-Hant" x="404" y="130" text-anchor="middle">佇列</text></g>
+              <g class="qi v1"><rect style="--k:0" x="376" y="145" width="6" height="6" rx="1.5"/><rect style="--k:1" x="387" y="145" width="6" height="6" rx="1.5"/><rect style="--k:2" x="398" y="145" width="6" height="6" rx="1.5"/><rect style="--k:3" x="409" y="145" width="6" height="6" rx="1.5"/></g>
+              <path class="e e3 v1" d="M454 125H516"/>
+              <g class="nd an"><rect x="520" y="93" width="104" height="64" rx="8"/><text class="en" x="572" y="122" text-anchor="middle">analytics</text><text class="en" x="572" y="140" text-anchor="middle">DB</text><text class="zh" lang="zh-Hant" x="572" y="130" text-anchor="middle">分析資料庫</text></g>
+              <text class="tag h2 en" x="572" y="82" text-anchor="middle">stalled</text><text class="tag h2 zh" lang="zh-Hant" x="572" y="82" text-anchor="middle">卡住了</text>
+            </svg></div><span class="illus"><span class="en">Illustration</span><span class="zh" lang="zh-Hant">示意</span></span></div></div><ol class="steps "><li data-n="0"><span class="en">Every request waits for the analytics write. When analytics stalls, the whole API slows down.</span><span class="zh" lang="zh-Hant"><span class="ph">每個請求都要等</span><span class="ph">資料寫進分析資料庫。</span><span class="ph">它一卡住，</span><span class="ph">整個 API 就跟著變慢。</span></span></li><li data-n="1"><span class="en">Now a request only writes to a safety table and a queue, then moves on.</span><span class="zh" lang="zh-Hant"><span class="ph">現在請求只要寫進</span><span class="ph">暫存表和佇列，</span><span class="ph">就能繼續往下走。</span></span></li><li data-n="2"><span class="en">The queue feeds analytics at its own pace. A stall there no longer reaches users.</span><span class="zh" lang="zh-Hant"><span class="ph">佇列再依分析資料庫的步調，</span><span class="ph">慢慢把資料送過去。</span><span class="ph">就算它卡住，</span><span class="ph">使用者也不受影響。</span></span></li></ol><div class="prog" aria-hidden="true"><span class="pl"><span class="en">Step</span><span class="zh" lang="zh-Hant">步驟</span> <b class="pn">1</b> / 3</span><span class="sqs"><i class="sq"></i><i class="sq"></i><i class="sq"></i></span></div><div class="num" role="img" aria-label="From 2,000 to 22 database operations per 1,000 events, after batching" data-aria-en="From 2,000 to 22 database operations per 1,000 events, after batching" data-aria-zh="改成批次處理後，每 1,000 筆事件的資料庫操作從 2,000 次降到 22 次"><div class="pair" aria-hidden="true">
+            <span class="nb">2,000</span>
+            <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 5.5 20.5 12 14 18.5"/></svg>
+            <span class="na" data-nfrom="2000" data-nto="22" data-ndec="0">22</span>
+          </div>
+          <p class="cap" aria-hidden="true"><span class="en">database operations per 1,000 events, after batching (benchmark)</span><span class="zh" lang="zh-Hant">批次處理後，每 1,000 筆事件的資料庫操作次數（測試環境）</span></p></div></div></div></div></article></div></div>
+<div data-track style="--tot:4.5;--xf:.15"><div data-stage class="st-stage"><article class="sc  ge1 ge2 ge3" id="c2" data-steps="4" data-w="4.5" aria-labelledby="c2-h"><div class="wrap"><div class="sc-grid"><div class="sc-left"><span class="meta">2026</span><h3 id="c2-h" class="sc-h"><span class="en">Replaced a managed sync service with no downtime</span><span class="zh" lang="zh-Hant"><span class="ph">取代代管的同步服務，</span><span class="ph">全程零停機</span></span></h3><p class="kw">PostgreSQL triggers · ClickHouse · Cloud Run Jobs · Cloud Build</p><p class="plain "><span class="en">I replaced a managed service that copied 10 tables between two databases with one I built myself. I ran the old and new versions side by side, explained every difference across 37 days of results, then switched all 3 environments in a single day.</span><span class="zh" lang="zh-Hant">我自己做了一套同步機制，取代原本的代管服務，負責同步 10 張資料表。新舊兩套並行時，我比對了 37 天的結果，查清所有差異之後，才在同一天內切換完 3 個環境。</span></p></div><div class="sc-right"><div class="vcard"><div class="viz ge1 ge2 ge3" aria-hidden="true" data-vb="0 0 640 310" data-focus='[[8,16,616,150],[8,124,616,124],[300,66,190,124],[168,252,320,50]]'><div class="vbox" style="--ar:2.0645"><svg viewBox="0 0 640 310" focusable="false" aria-hidden="true">              <g class="nd"><rect x="8" y="100" width="104" height="60" rx="8"/><text x="60" y="135" text-anchor="middle">PostgreSQL</text></g>
+              <g class="oldlane">
+              <path class="e slow" d="M114 124 C150 124 160 52 196 52"/>
+              <g class="nd"><rect x="200" y="24" width="128" height="56" rx="8"/><text class="en" x="264" y="49" text-anchor="middle">managed</text><text class="en" x="264" y="67" text-anchor="middle">sync</text><text class="zh" lang="zh-Hant" x="264" y="57" text-anchor="middle">代管同步</text></g>
+              <path class="e slow" d="M332 52 C420 52 450 124 492 124"/>
+              </g>
+              <g class="nd"><rect x="496" y="100" width="128" height="60" rx="8"/><text x="560" y="135" text-anchor="middle">ClickHouse</text></g>
+              <g class="newlane v1">
+              <path class="e on" d="M114 138 C150 138 160 208 196 208"/>
+              <g class="nd"><rect x="200" y="180" width="128" height="56" rx="8"/><text class="en" x="264" y="205" text-anchor="middle">triggers</text><text class="en" x="264" y="223" text-anchor="middle">+ jobs</text><text class="zh" lang="zh-Hant" x="264" y="213" text-anchor="middle">trigger＋排程</text></g>
+              <path class="e on" d="M332 208 C420 208 450 138 492 138"/>
+              </g>
+              <g class="cmp v2"><path class="bracket" d="M364 80V114"/><path class="bracket" d="M364 146V180"/><rect class="badge" x="346" y="116" width="36" height="28" rx="6"/><text x="364" y="136" text-anchor="middle">=</text><text class="en" x="396" y="135">37 days</text><text class="zh" lang="zh-Hant" x="396" y="135">37 天</text></g>
+              <g class="env env0 v3" style="--k:0"><rect class="pill" x="176" y="262" width="92" height="32" rx="16"/><circle class="knob" cx="194" cy="278" r="8"/><text x="212" y="283">dev</text></g>
+              <g class="env env1 v3" style="--k:1"><rect class="pill" x="276" y="262" width="92" height="32" rx="16"/><circle class="knob" cx="294" cy="278" r="8"/><text x="312" y="283">stage</text></g>
+              <g class="env env2 v3" style="--k:2"><rect class="pill" x="376" y="262" width="92" height="32" rx="16"/><circle class="knob" cx="394" cy="278" r="8"/><text x="412" y="283">prod</text></g>
+            </svg></div><span class="illus"><span class="en">Illustration</span><span class="zh" lang="zh-Hant">示意</span></span></div></div><ol class="steps "><li data-n="0"><span class="en">A managed service copies the data between the two databases.</span><span class="zh" lang="zh-Hant"><span class="ph">原本由一項代管服務，</span><span class="ph">在兩個資料庫之間</span><span class="ph">同步資料。</span></span></li><li data-n="1"><span class="en">Database triggers and scheduled jobs run beside it, in parallel.</span><span class="zh" lang="zh-Hant"><span class="ph">用資料庫 trigger 和排程工作</span><span class="ph">做出新的一套，</span><span class="ph">跟舊的並行運作。</span></span></li><li data-n="2"><span class="en">Both outputs are compared for 37 days: 34 days were identical and the other 3 were explained.</span><span class="zh" lang="zh-Hant"><span class="ph">比對新舊兩邊 37 天的結果：</span><span class="ph">34 天完全相同，</span><span class="ph">其餘 3 天的差異</span><span class="ph">也都查出原因。</span></span></li><li data-n="3"><span class="en">Dev, stage and prod are switched one after another, in a single day, with no downtime.</span><span class="zh" lang="zh-Hant"><span class="ph">開發、測試、正式環境</span><span class="ph">依序切換，</span><span class="ph">同一天內完成，</span><span class="ph">全程零停機。</span></span></li></ol><div class="prog" aria-hidden="true"><span class="pl"><span class="en">Step</span><span class="zh" lang="zh-Hant">步驟</span> <b class="pn">1</b> / 4</span><span class="sqs"><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i></span></div><div class="num" role="img" aria-label="3 environments, 1 day, no downtime" data-aria-en="3 environments, 1 day, no downtime" data-aria-zh="3 個環境、1 天、零停機"><div class="ledger" aria-hidden="true">
+            <div class="r"><b data-nfrom="0" data-nto="3" data-ndec="0">3</b><span><span class="en">environments</span><span class="zh" lang="zh-Hant">個環境</span></span></div>
+            <div class="r"><b data-nfrom="0" data-nto="1" data-ndec="0">1</b><span><span class="en">day</span><span class="zh" lang="zh-Hant">天</span></span></div>
+            <div class="r"><b>0</b><span><span class="en">downtime</span><span class="zh" lang="zh-Hant">次停機</span></span></div>
+          </div></div></div></div></div></article></div></div>
+<div data-track style="--tot:4.5;--xf:.15"><div data-stage class="st-stage"><article class="sc  ge1 ge2 ge3" id="c3" data-steps="4" data-w="4.5" aria-labelledby="c3-h"><div class="wrap"><div class="sc-grid"><div class="sc-left"><span class="meta">2026</span><h3 id="c3-h" class="sc-h"><span class="en">Retired Elasticsearch in stages, checking every switch</span><span class="zh" lang="zh-Hant"><span class="ph">分階段下線 Elasticsearch，</span><span class="ph">每一步都先比對</span></span></h3><p class="kw">Elasticsearch · ClickHouse · PostgreSQL · feature flags</p><p class="plain "><span class="en">I moved the data off Elasticsearch in stages, then shut it down. I compared old and new results before each switch, which caught a bug before any user hit it. The heaviest query now uses about 90% less memory.</span><span class="zh" lang="zh-Hant">我分階段把資料從 Elasticsearch 搬到更合適的資料庫，最後讓它下線。每次切換前，我都會先比對新舊結果，也因此在影響使用者之前就抓到一個 bug。最吃資源的查詢，記憶體用量也減少了約 90%。</span></p></div><div class="sc-right"><div class="vcard"><div class="viz ge1 ge2 ge3" aria-hidden="true" data-vb="0 0 640 290" data-focus='[[8,16,392,256],[250,64,150,122],[496,40,140,140],[240,6,160,82]]'><div class="vbox" style="--ar:2.2069"><svg viewBox="0 0 640 290" focusable="false" aria-hidden="true">              <g class="nd"><rect x="8" y="115" width="100" height="60" rx="8"/><text class="en" x="58" y="150" text-anchor="middle">service</text><text class="zh" lang="zh-Hant" x="58" y="150" text-anchor="middle">服務</text></g>
+              <g class="oldst">
+              <path class="e on wr-old h3" d="M110 135 C170 135 190 52 246 52"/>
+              <g class="nd"><rect x="250" y="24" width="140" height="56" rx="8"/><text x="320" y="57" text-anchor="middle">Elasticsearch</text></g>
+              <path class="e on rd-old h2" d="M392 52 C460 52 470 135 516 135"/>
+              <text class="tag v3 en" x="320" y="16" text-anchor="middle">retired</text><text class="tag v3 zh" lang="zh-Hant" x="320" y="16" text-anchor="middle">已下線</text>
+              </g>
+              <path class="e on wr-new" d="M110 155 C170 155 190 238 246 238"/>
+              <g class="nd"><rect x="250" y="210" width="140" height="56" rx="8"/><text x="320" y="234" text-anchor="middle">PostgreSQL</text><text x="320" y="252" text-anchor="middle">ClickHouse</text></g>
+              <path class="e on rd-new v2" d="M392 238 C460 238 470 155 516 155"/>
+              <g class="nd"><rect x="520" y="115" width="104" height="60" rx="8"/><text class="en" x="572" y="150" text-anchor="middle">reads</text><text class="zh" lang="zh-Hant" x="572" y="150" text-anchor="middle">讀取端</text></g>
+              <g class="cmp v1">
+              <path class="bracket" d="M320 80V108"/><path class="bracket" d="M320 176V210"/>
+              <text class="sub en" x="320" y="124" text-anchor="middle">compare</text><text class="sub zh" lang="zh-Hant" x="320" y="124" text-anchor="middle">比對</text>
+              <rect class="cell" x="280" y="138" width="10" height="10" rx="2"/><rect class="cell" x="294" y="138" width="10" height="10" rx="2"/><rect class="cell" x="308" y="138" width="10" height="10" rx="2"/><rect class="cell bug" x="322" y="138" width="10" height="10" rx="2"/><rect class="cell" x="336" y="138" width="10" height="10" rx="2"/><rect class="cell" x="350" y="138" width="10" height="10" rx="2"/>
+              <text class="tag h2 en" x="320" y="170" text-anchor="middle">bug found</text><text class="tag h2 zh" lang="zh-Hant" x="320" y="170" text-anchor="middle">找到 bug</text>
+              </g>
+              <g class="flag v2"><rect class="pill" x="520" y="48" width="104" height="30" rx="15"/><text x="538" y="68">flag</text><circle class="knob" cx="604" cy="63" r="9"/></g>
+            </svg></div><span class="illus"><span class="en">Illustration</span><span class="zh" lang="zh-Hant">示意</span></span></div></div><ol class="steps "><li data-n="0"><span class="en">Writes go to both the old and the new databases. Reads still use the old one.</span><span class="zh" lang="zh-Hant"><span class="ph">資料同時寫入</span><span class="ph">新舊兩個資料庫，</span><span class="ph">讀取暫時還是用舊的。</span></span></li><li data-n="1"><span class="en">A shadow compare checks old against new, and finds a bug before any user does.</span><span class="zh" lang="zh-Hant"><span class="ph">在背景比對新舊結果，</span><span class="ph">趁使用者還沒碰到，</span><span class="ph">就先找出一個 bug。</span></span></li><li data-n="2"><span class="en">Reads move to the new database behind a feature flag.</span><span class="zh" lang="zh-Hant"><span class="ph">用 feature flag </span><span class="ph">把讀取切換到新的資料庫。</span></span></li><li data-n="3"><span class="en">Writes to the old database stop, and it is retired.</span><span class="zh" lang="zh-Hant"><span class="ph">最後停止寫入舊資料庫，</span><span class="ph">讓它下線。</span></span></li></ol><div class="prog" aria-hidden="true"><span class="pl"><span class="en">Step</span><span class="zh" lang="zh-Hant">步驟</span> <b class="pn">1</b> / 4</span><span class="sqs"><i class="sq"></i><i class="sq"></i><i class="sq"></i><i class="sq"></i></span></div><div class="num" data-nstatic role="img" aria-label="From 4.55 GiB to 487 MiB of memory for the heaviest query, with identical results" data-aria-en="From 4.55 GiB to 487 MiB of memory for the heaviest query, with identical results" data-aria-zh="最吃資源的查詢所需記憶體從 4.55 GiB 降到 487 MiB，結果完全相同"><div class="pair" aria-hidden="true">
+            <span class="nb">4.55<small>GiB</small></span>
+            <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M14 5.5 20.5 12 14 18.5"/></svg>
+            <span class="na">487<small>MiB</small></span>
+          </div>
+          <p class="cap" aria-hidden="true"><span class="en">memory for the heaviest query, identical results</span><span class="zh" lang="zh-Hant">最吃資源的查詢所用的記憶體，查詢結果不變</span></p></div></div></div></div></article></div></div>
+</section>
+  <section class="row hn" id="how-it-worked" aria-labelledby="hiw-h">
+    <div class="wrap"><div class="inner">
+      <div class="rv">
+        <h2 id="hiw-h"><span class="en">How it worked</span><span class="zh" lang="zh-Hant">怎麼做的</span></h2>
+        <p class="sec-note"><span class="en">The technical side of the four projects above.</span><span class="zh" lang="zh-Hant">上面四個專案的技術細節。</span></p>
+      </div>
+      <div class="rv hn-list">
+        <details class="hn-item" id="how-c0">
+          <summary><span class="hn-t"><span class="en">Built monitoring and alerting from scratch</span><span class="zh" lang="zh-Hant">從零建立監控與告警</span></span><span class="ic" aria-hidden="true"></span></summary>
+          <p class="tech"><span class="en">Built in Grafana Cloud: 11 custom dashboards (service health, databases, cache, an alert overview) and 30 backend alert rules for p50 and p95 latency, 5xx, database and cache CPU, failed Cloud Run jobs and scheduler jobs, Pub/Sub consumer lag and dead-letter queues, outbox health and data reconciliation. Cloud Scheduler has no metric of its own, so I made one from logs. The data the alerts read (reconciliation tables, log prefixes, thresholds) is managed as code and reviewed like code; the rules themselves live in Grafana. Severity routes to three Slack channels. One generic job-failure alert was mostly noise, because 73% of its failures came from one kind of job, so I replaced it with rules that alert on consequences, such as an event lost or a queue stuck for too long.</span><span class="zh" lang="zh-Hant">在 Grafana Cloud 建立 11 個自訂儀表板（服務健康度、資料庫、快取、告警總覽）與 30 條後端告警，涵蓋 p50／p95 延遲、5xx、資料庫與快取 CPU、失敗的 Cloud Run job 與排程 job、Pub/Sub consumer lag 與 dead-letter queue、outbox 狀態，以及資料一致性對帳。Cloud Scheduler 沒有自己的 metric，所以我用 log 做出一個。告警讀取的資料（對帳表、log 前綴、門檻值）以程式碼管理，也經過 code review，規則本身則建在 Grafana 上。嚴重度分流到三個 Slack 頻道。有一條通用的 job 失敗告警大多是噪音，因為它 73% 的失敗來自同一類 job，我把它換成針對「後果」的規則，例如事件遺失、佇列卡太久。</span></p>
+        </details>
+        <details class="hn-item" id="how-c1">
+          <summary><span class="hn-t"><span class="en">Stopped analytics stalls from slowing the API</span><span class="zh" lang="zh-Hant"><span class="ph">讓 API 不再被</span><span class="ph">分析資料庫拖慢</span></span></span><span class="ic" aria-hidden="true"></span></summary>
+          <p class="tech"><span class="en">Replaced in-request ClickHouse writes with a PostgreSQL transactional outbox and GCP Pub/Sub. Batched leasing (FOR UPDATE SKIP LOCKED, lease-token fencing) cut database statements per event from 2.000 to 0.022 and dispatcher CPU per event by about 94% (1.12 ms to 0.069 ms), measured on a production-like scratch database. Slow publishes and failed publishes are handled separately: every publish that took over a second was later confirmed delivered, so slow is not treated as failed. A seven-day parallel run of the daily reconciliation matched 336 of 336 rows.</span><span class="zh" lang="zh-Hant">以 PostgreSQL transactional outbox 搭配 GCP Pub/Sub，取代在 request 內直接寫入 ClickHouse。透過批次 lease（FOR UPDATE SKIP LOCKED、lease token fencing），每筆事件的資料庫語句從 2.000 降到 0.022，dispatcher 處理每筆事件的 CPU 也降低約 94%（1.12 ms → 0.069 ms），數據取自接近正式環境的測試資料庫。「慢」與「失敗」分開處理：每一次超過一秒的 publish，事後都確認已經送達，所以慢不會被當成失敗。每日對帳以七天平行比對驗證，336 筆資料全部一致。</span></p>
+        </details>
+        <details class="hn-item" id="how-c2">
+          <summary><span class="hn-t"><span class="en">Replaced a managed sync service with no downtime</span><span class="zh" lang="zh-Hant"><span class="ph">取代代管的同步服務，</span><span class="ph">全程零停機</span></span></span><span class="ic" aria-hidden="true"></span></summary>
+          <p class="tech"><span class="en">Replaced a managed Postgres CDC service with PL/pgSQL triggers and Cloud Run Jobs for 10 tables. Ran both in parallel and compared the rebuilt daily results with a production snapshot over 37 days: 34 were identical and the other 3 differences were explained. Cut over dev, stage and prod in order on the same day, with no downtime. Also built the data-pipelines repo from scratch with build-once-promote CI and moved 7 marts out of the main service with row-for-row parity.</span><span class="zh" lang="zh-Hant">以 PL/pgSQL trigger 搭配 Cloud Run Jobs，取代代管的 Postgres CDC 服務（10 張資料表）。新舊並行運作，並把重建出來的每日結果與正式環境快照比對 37 天：34 天完全相同，其餘 3 天的差異都查出了原因。dev、stage、prod 在同一天依序切換，沒有停機。同時從零建立 data-pipelines repo（build-once-promote CI），把 7 個資料集（mart）搬出主服務，結果與原本逐筆一致。</span></p>
+        </details>
+        <details class="hn-item" id="how-c3">
+          <summary><span class="hn-t"><span class="en">Retired Elasticsearch in stages, checking every switch</span><span class="zh" lang="zh-Hant"><span class="ph">分階段下線 Elasticsearch，</span><span class="ph">每一步都先比對</span></span></span><span class="ic" aria-hidden="true"></span></summary>
+          <p class="tech"><span class="en">Staged the migration as dual-write, shadow compare, flagged read cutover, then stop writes, each step behind its own feature flag. The shadow compare surfaced a backfill bug before the read switch. On the ClickHouse side, one heavy query fell from 4.55 GiB to 487 MiB with identical results.</span><span class="zh" lang="zh-Hant">分階段進行：雙寫（dual-write）、影子比對（shadow compare）、用 feature flag 切換讀取、停止寫入，每一步都有獨立的 flag。影子比對在切換讀取之前，就找出一個 backfill 的 bug。ClickHouse 這一側，一個很吃資源的查詢從 4.55 GiB 降到 487 MiB，查詢結果完全相同。</span></p>
+        </details>
+      </div>
+    </div></div>
+  </section>
+  <section class="row" aria-labelledby="also-h">
+    <div class="wrap"><div class="inner">
+      <h2 id="also-h" class="rv"><span class="en">Also</span><span class="zh" lang="zh-Hant">另外</span></h2>
+      <div class="rv">
+        <div class="also-item">
+          <h3><span class="en">Data sync</span><span class="zh" lang="zh-Hant">資料同步</span></h3>
+          <p><span class="en">I rebuilt a customer-data sync so it previews changes by default and refuses to delete too much at once.</span><span class="zh" lang="zh-Hant">重新設計客戶資料的同步流程：預設只預覽變更，也不允許一次刪除過多資料。</span></p>
+          <details>
+            <summary><span class="ic" aria-hidden="true"></span><span class="en">Details</span><span class="zh" lang="zh-Hant">細節</span></summary>
+            <p class="tech"><span class="en">Dry-run-by-default reconcile with a 20% deletion guard; nightly upstream fetches cut by about 84%.</span><span class="zh" lang="zh-Hant">預設為 dry-run 的 reconcile，並設有單次刪除上限（20%）的保護；每晚向外部 API 的抓取量減少約 84%。</span></p>
+          </details>
+        </div>
+        <div class="also-item">
+          <h3><span class="en">API access control</span><span class="zh" lang="zh-Hant">API 存取控制</span></h3>
+          <p><span class="en">I designed the permission model and added automated tests that check the access rules of every API route before it ships.</span><span class="zh" lang="zh-Hant">我設計了權限模型，並加入自動化測試，每個 API 上線前都會檢查權限設定。</span></p>
+          <details>
+            <summary><span class="ic" aria-hidden="true"></span><span class="en">Details</span><span class="zh" lang="zh-Hant">細節</span></summary>
+            <p class="tech"><span class="en">AST-based structural tests run in CI and check that every Flask and FastAPI route declares its access rule. The permission model is server-authoritative and covers the API, the data model and the UI.</span><span class="zh" lang="zh-Hant">CI 會執行以 AST 為基礎的結構測試，檢查 Flask 與 FastAPI 的每個路由都有宣告權限規則。權限模型以後端為準（server-authoritative），涵蓋 API、資料模型與前端。</span></p>
+          </details>
+        </div>
+        <div class="also-item">
+          <h3><span class="en">Backend reliability</span><span class="zh" lang="zh-Hant">後端可靠性</span></h3>
+          <p><span class="en">Since September 2026 I have owned backend reliability, from root-cause reviews to a monthly scorecard. Timeout errors (504) are down about 98% from the baseline.</span><span class="zh" lang="zh-Hant">2026 年 9 月起，我負責後端可靠性，包括追查問題的根本原因，以及每月的記分卡。連線逾時（504）的錯誤比基準線少了約 98%。</span></p>
+          <details>
+            <summary><span class="ic" aria-hidden="true"></span><span class="en">Details</span><span class="zh" lang="zh-Hant">細節</span></summary>
+            <p class="tech"><span class="en">Progress is measured against a fixed baseline taken from Cloud Monitoring, and each root cause is written down so it can be followed up. The 98% drop comes from the whole reliability effort, including the projects above, not from alerting alone.</span><span class="zh" lang="zh-Hant">進度以 Cloud Monitoring 的固定基準線來衡量，每個根本原因都會記錄下來並持續追蹤。98% 的降幅來自整體的可靠性工作，包含上面的幾個專案，不是只靠告警。</span></p>
+          </details>
+        </div>
+      </div>
+    </div></div>
+  </section>
+  <section class="row ab" id="about" aria-labelledby="about-h">
+    <div class="wrap"><div class="inner">
+      <div class="ab-left">
+        <div class="rv">
+          <h2 id="about-h"><span class="en">About</span><span class="zh" lang="zh-Hant">關於</span></h2>
+          <p class="small-name">Zh-Hao (Howard) Lin</p>
+        </div>
+        <p class="about-lead rv"><span class="en">Backend engineer, Master of Computer Science from Rice University. At MEandMine since 2025, looking after monitoring, data systems and backend reliability.</span><span class="zh" lang="zh-Hant"><span class="ph">後端工程師，</span><span class="ph">萊斯大學電腦科學碩士。</span><span class="ph">2025 年加入 MEandMine，</span><span class="ph">負責監控、</span><span class="ph">資料系統和後端可靠性。</span></span></p>
+        <dl class="facts rv">
+          <div><dt><span class="en">Elsewhere</span><span class="zh" lang="zh-Hant">其他連結</span></dt><dd>
+            <span class="links">
+              <a class="ext" href="Howard_Lin_Resume.pdf" target="_blank" rel="noopener"><span class="en">Resume (PDF)</span><span class="zh" lang="zh-Hant">英文履歷（PDF）</span> <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+              <a class="ext" href="https://github.com/h200920091" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+              <a class="ext" href="https://www.linkedin.com/in/zh-hao-howard-lin-62810b228" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+            </span>
+          </dd></div>
+        </dl>
+      </div>
+      <div class="ab-right">
+        <h3 class="how-h rv" id="bg-h"><span class="en">Background</span><span class="zh" lang="zh-Hant">經歷</span></h3>
+        <ol class="bg-list" role="list" aria-labelledby="bg-h">
+        <li class="bg-item cur rv" style="--rd:0s">
+          <div class="st-top"><span class="st-tag"><span class="en">Work</span><span class="zh" lang="zh-Hant">工作</span></span><span class="st-when"><span class="en">2025 to now</span><span class="zh" lang="zh-Hant">2025 至今</span></span><span class="st-now"><span class="en">Now</span><span class="zh" lang="zh-Hant">現在</span></span></div>
+          <p class="st-t"><span class="en">Backend engineer, MEandMine</span><span class="zh" lang="zh-Hant"><span class="ph">後端工程師，</span><span class="ph">MEandMine</span></span></p>
+          <p class="st-d"><span class="en">Built the monitoring from scratch, replaced two data systems, and have owned backend reliability since September 2026.</span><span class="zh" lang="zh-Hant"><span class="ph">從零建立監控，</span><span class="ph">汰換兩套資料系統，</span><span class="ph">2026 年 9 月起負責後端可靠性。</span></span></p>
+          <p class="st-tools">Python, SQL, TypeScript · Flask, FastAPI · PostgreSQL, ClickHouse, Redis, Pub/Sub · GCP, Grafana, Docker, GitHub Actions, pytest</p>
+        </li>
+        <li class="bg-item rv" style="--rd:.06s">
+          <div class="st-top"><span class="st-tag"><span class="en">Study</span><span class="zh" lang="zh-Hant">學業</span></span><span class="st-when"><span class="en">2023 to 2024</span><span class="zh" lang="zh-Hant">2023 至 2024</span></span></div>
+          <p class="st-t"><span class="en">Rice University</span><span class="zh" lang="zh-Hant"><span class="ph">萊斯大學（Rice University）</span></span></p>
+          <p class="st-d"><span class="en">Master of Computer Science, 2024</span><span class="zh" lang="zh-Hant">電腦科學碩士，2024 年畢業</span></p>
+        </li>
+        <li class="bg-item rv" style="--rd:.12s">
+          <div class="st-top"><span class="st-tag"><span class="en">Intern</span><span class="zh" lang="zh-Hant">實習</span></span><span class="st-when"><span class="en">Summer 2024</span><span class="zh" lang="zh-Hant">2024 年夏天</span></span></div>
+          <p class="st-t"><span class="en">Software engineer intern, Affekta LLC</span><span class="zh" lang="zh-Hant"><span class="ph">軟體工程實習生，</span><span class="ph">Affekta LLC</span></span></p>
+        </li>
+        <li class="bg-item rv" style="--rd:.18s">
+          <div class="st-top"><span class="st-tag"><span class="en">Study</span><span class="zh" lang="zh-Hant">學業</span></span><span class="st-when"><span class="en">2018 to 2022</span><span class="zh" lang="zh-Hant">2018 至 2022</span></span></div>
+          <p class="st-t"><span class="en">National Taiwan University of Science and Technology (NTUST)</span><span class="zh" lang="zh-Hant"><span class="ph">國立臺灣科技大學</span></span></p>
+          <p class="st-d"><span class="en">B.S. in Computer Science and Information Engineering, 2022</span><span class="zh" lang="zh-Hant">資訊工程學系學士，2022 年畢業</span></p>
+        </li>
+        <li class="bg-item rv" style="--rd:.24s">
+          <div class="st-top"><span class="st-tag"><span class="en">Intern</span><span class="zh" lang="zh-Hant">實習</span></span><span class="st-when"><span class="en">2021 to 2022</span><span class="zh" lang="zh-Hant">2021 至 2022</span></span></div>
+          <p class="st-t"><span class="en">Software engineer intern, Samurai Spirit Inc.</span><span class="zh" lang="zh-Hant"><span class="ph">軟體工程實習生，</span><span class="ph">Samurai Spirit Inc.</span></span></p>
+        </li>
+        </ol>
+      </div>
+    </div></div>
+  </section>
+  <section class="row" id="contact" aria-labelledby="contact-h">
+    <div class="wrap"><div class="inner">
+      <h2 id="contact-h" class="rv"><span class="en">Contact</span><span class="zh" lang="zh-Hant">聯絡</span></h2>
+      <div class="rv">
+        <p class="contact-lead"><span class="en">Email me.</span><span class="zh" lang="zh-Hant">歡迎來信。</span></p>
+        <div class="email-row">
+          <a class="email" id="email" href="mailto:h200920091@gmail.com">h200920091@gmail.com</a>
+          <button type="button" class="copy" id="copy"><span class="en">Copy</span><span class="zh" lang="zh-Hant">複製</span></button>
+          <span class="copied" id="copied" role="status"></span>
+        </div>
+        <p class="links c-links"><a class="ext" href="Howard_Lin_Resume.pdf" target="_blank" rel="noopener"><span class="en">Resume (PDF)</span><span class="zh" lang="zh-Hant">英文履歷（PDF）</span> <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          <a class="ext" href="https://www.linkedin.com/in/zh-hao-howard-lin-62810b228" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          <a class="ext" href="https://github.com/h200920091" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+      </div>
+    </div></div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <div class="inner">
+    <span><span class="en">Howard Lin · Backend engineer</span><span class="zh" lang="zh-Hant">Howard Lin · 後端工程師</span></span>
+    <a href="#top"><span class="en">Back to top</span><span class="zh" lang="zh-Hant">回到頂端</span></a>
+  </div>
+</footer>
+<script>
+(function() {
+  "use strict";
+  var root = document.documentElement;
+  function mq(q) {
+    return !!(window.matchMedia && window.matchMedia(q).matches);
+  }
+  var reduce = mq("(prefers-reduced-motion: reduce)");
+  var fine = mq("(hover: hover) and (pointer: fine)");
+  var hasIO = "IntersectionObserver" in window;
+  function clamp(v, a, b) {
+    return v < a ? a : v > b ? b : v;
+  }
+  function fmt(v, d) {
+    return v.toLocaleString("en-US", {
+      minimumFractionDigits: d,
+      maximumFractionDigits: d
+    });
+  }
+  var onTheme = null;
+  var STR = {
+    copied: {
+      en: "Copied.",
+      zh: "已複製。"
+    },
+    press: {
+      en: "Press Ctrl/Cmd+C to copy.",
+      zh: "請按 Ctrl/Cmd+C 複製。"
+    }
+  };
+  var TITLE = {
+    en: "Howard Lin · Backend engineer",
+    zh: "Howard Lin · 後端工程師"
+  };
+  var lang = root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+  var langBtns = [].slice.call(document.querySelectorAll(".lang button"));
+  var themeBtn = document.getElementById("theme");
+  function S(k) {
+    return STR[k][lang];
+  }
+  function applyLang(l, save) {
+    lang = l === "zh" ? "zh" : "en";
+    root.setAttribute("data-lang", lang);
+    root.setAttribute("lang", lang === "zh" ? "zh-Hant" : "en");
+    document.title = TITLE[lang];
+    [].forEach.call(document.querySelectorAll("[data-aria-en]"), function(el) {
+      el.setAttribute("aria-label", el.getAttribute("data-aria-" + lang));
+    });
+    langBtns.forEach(function(b) {
+      var on = b.getAttribute("data-set") === lang;
+      b.setAttribute("aria-checked", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+    var c = document.getElementById("copied");
+    if (c) c.textContent = "";
+    if (save) {
+      try {
+        localStorage.setItem("pf-lang", lang);
+      } catch (e) {}
+    }
+    syncTheme();
+  }
+  langBtns.forEach(function(b) {
+    b.addEventListener("click", function() {
+      applyLang(b.getAttribute("data-set"), true);
+    });
+    b.addEventListener("keydown", function(e) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowDown") {
+        e.preventDefault();
+        var other = langBtns.filter(function(x) {
+          return x !== b;
+        })[0];
+        if (other) {
+          applyLang(other.getAttribute("data-set"), true);
+          other.focus();
+        }
+      }
+    });
+  });
+  var THEME_LABEL = {
+    en: {
+      toDark: "Switch to dark mode",
+      toLight: "Switch to light mode"
+    },
+    zh: {
+      toDark: "切換成深色模式",
+      toLight: "切換成淺色模式"
+    }
+  };
+  var darkMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function resolvedTheme() {
+    var t = root.getAttribute("data-theme");
+    if (t === "dark" || t === "light") return t;
+    return darkMQ && darkMQ.matches ? "dark" : "light";
+  }
+  function syncTheme() {
+    var th = resolvedTheme();
+    if (themeBtn) themeBtn.setAttribute("aria-label", THEME_LABEL[lang][th === "dark" ? "toLight" : "toDark"]);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", getComputedStyle(root).getPropertyValue("--paper").trim());
+    if (onTheme) onTheme();
+  }
+  function setTheme(next, x, y) {
+    function apply() {
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("pf-theme", next);
+      } catch (e) {}
+      syncTheme();
+    }
+    if (!document.startViewTransition || reduce) {
+      apply();
+      return;
+    }
+    var r = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)));
+    var vt;
+    try {
+      vt = document.startViewTransition(apply);
+    } catch (e) {
+      apply();
+      return;
+    }
+    vt.ready.then(function() {
+      root.animate({
+        clipPath: [ "circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)" ]
+      }, {
+        duration: 600,
+        easing: "cubic-bezier(.2, .7, .2, 1)",
+        pseudoElement: "::view-transition-new(root)"
+      });
+    }, function() {});
+  }
+  if (themeBtn) themeBtn.addEventListener("click", function() {
+    var b = themeBtn.getBoundingClientRect();
+    setTheme(resolvedTheme() === "dark" ? "light" : "dark", b.left + b.width / 2, b.top + b.height / 2);
+  });
+  if (darkMQ) {
+    var onSys = function() {
+      if (!root.getAttribute("data-theme")) syncTheme();
+    };
+    if (darkMQ.addEventListener) darkMQ.addEventListener("change", onSys); else if (darkMQ.addListener) darkMQ.addListener(onSys);
+  }
+  applyLang(lang, false);
+  var rv = [].slice.call(document.querySelectorAll(".rv"));
+  if (!hasIO || reduce) {
+    rv.forEach(function(el) {
+      el.classList.add("in");
+    });
+  } else {
+    var ro = new IntersectionObserver(function(es) {
+      es.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          ro.unobserve(e.target);
+        }
+      });
+    }, {
+      threshold: .12,
+      rootMargin: "0px 0px -6% 0px"
+    });
+    rv.forEach(function(el) {
+      ro.observe(el);
+    });
+  }
+  function countUp(el) {
+    var from = parseFloat(el.getAttribute("data-from")), to = parseFloat(el.getAttribute("data-to"));
+    var dec = parseInt(el.getAttribute("data-dec"), 10) || 0, dur = 1500, t0 = null;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(from + (to - from) * e, dec);
+      if (k < 1) requestAnimationFrame(step); else el.textContent = fmt(to, dec);
+    }
+    requestAnimationFrame(step);
+  }
+  if (hasIO && !reduce) {
+    [].forEach.call(document.querySelectorAll("[data-to]"), function(el) {
+      el.textContent = fmt(parseFloat(el.getAttribute("data-from")), parseInt(el.getAttribute("data-dec"), 10) || 0);
+    });
+    var co = new IntersectionObserver(function(es) {
+      es.forEach(function(e) {
+        if (!e.isIntersecting) return;
+        co.unobserve(e.target);
+        [].forEach.call(e.target.querySelectorAll("[data-to]"), countUp);
+      });
+    }, {
+      threshold: .6
+    });
+    [].forEach.call(document.querySelectorAll("[data-count]"), function(b) {
+      co.observe(b);
+    });
+  }
+  var copyBtn = document.getElementById("copy"), email = document.getElementById("email"), copied = document.getElementById("copied");
+  function selectEmail() {
+    var r = document.createRange();
+    r.selectNodeContents(email);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+  }
+  copyBtn.addEventListener("click", function() {
+    var txt = email.textContent.trim();
+    function fb() {
+      selectEmail();
+      copied.textContent = S("press");
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          copied.textContent = S("copied");
+        }, fb);
+      } else fb();
+    } catch (err) {
+      fb();
+    }
+  });
+  var stage = document.getElementById("stage");
+  if (!stage) return;
+  var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  if (!ctx) return;
+  var gOld = document.getElementById("gOld"), gNew = document.getElementById("gNew");
+  var nEl = document.getElementById("n"), counter = document.getElementById("counter"), sw = document.getElementById("sw"), replay = document.getElementById("replay");
+  var COLS = 24, ROWS = 14, N = COLS * ROWS;
+  var cs = getComputedStyle(root);
+  function tok(k) {
+    return cs.getPropertyValue(k).trim();
+  }
+  function rgb(h) {
+    h = h.replace("#", "");
+    return [ parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16) ];
+  }
+  var INK, GREY, GREEN, TINT, RULE;
+  function readTokens() {
+    INK = rgb(tok("--ink"));
+    GREY = rgb(tok("--grey"));
+    GREEN = rgb(tok("--green"));
+    TINT = rgb(tok("--green-tint"));
+    RULE = rgb(tok("--rule"));
+  }
+  readTokens();
+  function rgba(c, a) {
+    return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")";
+  }
+  function mix(a, b, t) {
+    return [ Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t) ];
+  }
+  function ease(x) {
+    return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  }
+  var T = {
+    scan0: 200,
+    scanDur: 1300,
+    fly: 520,
+    switchAt: 2400,
+    switchDur: 380,
+    dimDur: 600
+  };
+  var END = T.switchAt + T.dimDur + 60;
+  function hash(i, s) {
+    var x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
+  var col = new Uint8Array(N), row = new Uint8Array(N);
+  var readT = new Float32Array(N), departT = new Float32Array(N), flyD = new Float32Array(N), landT = new Float32Array(N), pk = new Float32Array(N);
+  for (var i = 0; i < N; i++) {
+    col[i] = i % COLS;
+    row[i] = i / COLS | 0;
+    readT[i] = T.scan0 + col[i] / (COLS - 1) * T.scanDur;
+    departT[i] = readT[i] + 40 + hash(i, 1) * 70;
+    flyD[i] = T.fly + hash(i, 2) * 90;
+    landT[i] = departT[i] + flyD[i];
+    pk[i] = 1 + hash(i, 3) * .3;
+  }
+  var offX = new Float32Array(N), offY = new Float32Array(N), velX = new Float32Array(N), velY = new Float32Array(N);
+  var scratchI = new Int16Array(N), scratchA = new Float32Array(N), scratchB = new Float32Array(N), scratchC = new Float32Array(N);
+  var G = {
+    w: 0,
+    h: 0,
+    dpr: 1,
+    pitch: 8,
+    size: 6,
+    ox: 0,
+    oy: 0,
+    nx: 0,
+    ny: 0,
+    inset: 8
+  };
+  function layout() {
+    var r = cv.getBoundingClientRect(), a = gOld.getBoundingClientRect(), b = gNew.getBoundingClientRect();
+    if (!r.width || !a.width) return false;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    G.dpr = dpr;
+    G.w = r.width;
+    G.h = r.height;
+    cv.width = Math.round(r.width * dpr);
+    cv.height = Math.round(r.height * dpr);
+    G.ox = a.left - r.left;
+    G.oy = a.top - r.top;
+    G.nx = b.left - r.left;
+    G.ny = b.top - r.top;
+    G.pitch = a.width / COLS;
+    G.size = G.pitch * .72;
+    G.inset = Math.min(10, G.pitch * .85);
+    return true;
+  }
+  var t = 0, animating = false, started = false, raf = 0, last = 0, clock = 0, vis = true, pageVis = !document.hidden;
+  var ptr = {
+    x: 0,
+    y: 0,
+    on: false
+  }, ripples = [];
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
+  }
+  function addRR(x, y, w, r) {
+    if (ctx.roundRect) ctx.roundRect(x, y, w, w, r); else ctx.rect(x, y, w, w);
+  }
+  var lastN = -1, lastSw = "", lastOn = "";
+  function syncDom(landed, swp) {
+    if (landed !== lastN) {
+      lastN = landed;
+      nEl.textContent = landed;
+      counter.classList.toggle("ok", landed === N);
+    }
+    var v = ease(swp).toFixed(3);
+    if (v !== lastSw) {
+      lastSw = v;
+      sw.style.setProperty("--sw", v);
+    }
+    var on = swp > .5 ? "new" : "old";
+    if (on !== lastOn) {
+      lastOn = on;
+      sw.setAttribute("data-on", on);
+      stage.classList.toggle("is-retired", on === "new");
+    }
+  }
+  function draw() {
+    if (!G.w) return;
+    var dpr = G.dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, G.w, G.h);
+    var p = G.pitch, s = G.size, rad = Math.max(1, s * .2), ins = G.inset, gw = COLS * p, gh = ROWS * p, sc = p / 12.75, i, k;
+    var swp = clamp((t - T.switchAt) / T.switchDur, 0, 1);
+    var dim = clamp((t - T.switchAt) / T.dimDur, 0, 1);
+    var oldA = 1 - .85 * ease(dim);
+    var landed = 0;
+    for (i = 0; i < N; i++) if (t >= landT[i]) landed++;
+    var q = landed / N;
+    ctx.lineWidth = 1;
+    rr(G.ox - ins + .5, G.oy - ins + .5, gw + 2 * ins - 1, gh + 2 * ins - 1, 8);
+    ctx.strokeStyle = rgba(RULE, 1);
+    ctx.stroke();
+    rr(G.nx - ins + .5, G.ny - ins + .5, gw + 2 * ins - 1, gh + 2 * ins - 1, 8);
+    if (q > 0) {
+      ctx.fillStyle = rgba(TINT, .8 * q);
+      ctx.fill();
+    }
+    ctx.setLineDash([ 3, 4 ]);
+    ctx.strokeStyle = rgba(GREY, .75 * (1 - q));
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (q > 0) {
+      ctx.strokeStyle = rgba(GREEN, .3 * q);
+      ctx.stroke();
+    }
+    ctx.fillStyle = rgba(GREY, .38);
+    for (i = 0; i < N; i++) if (t < landT[i]) ctx.fillRect(G.nx + (col[i] + .5) * p - .8, G.ny + (row[i] + .5) * p - .8, 1.6, 1.6);
+    var pc = 0, rp;
+    ctx.fillStyle = rgba(GREY, oldA);
+    ctx.beginPath();
+    for (i = 0; i < N; i++) {
+      rp = (t - readT[i]) / 420;
+      if (rp > 0 && rp < 1 && oldA > .99) {
+        scratchI[pc] = i;
+        scratchA[pc] = Math.sin(Math.PI * rp);
+        pc++;
+        continue;
+      }
+      addRR(G.ox + col[i] * p + (p - s) / 2, G.oy + row[i] * p + (p - s) / 2, s, rad);
+    }
+    ctx.fill();
+    for (k = 0; k < pc; k++) {
+      i = scratchI[k];
+      ctx.fillStyle = "rgb(" + mix(GREY, INK, scratchA[k]).join(",") + ")";
+      ctx.beginPath();
+      addRR(G.ox + col[i] * p + (p - s) / 2, G.oy + row[i] * p + (p - s) / 2, s, rad);
+      ctx.fill();
+    }
+    ctx.fillStyle = rgba(INK, .78);
+    for (i = 0; i < N; i++) {
+      if (t < departT[i] || t >= landT[i]) continue;
+      var u = (t - departT[i]) / flyD[i], ue = ease(u);
+      var x0 = G.ox + (col[i] + .5) * p, x2 = G.nx + (col[i] + .5) * p, y0 = G.oy + (row[i] + .5) * p, y2 = G.ny + (row[i] + .5) * p;
+      var fx = x0 + (x2 - x0) * ue, fy = y0 + (y2 - y0) * ue - 4 * pk[i] * p * ue * (1 - ue);
+      var fs = s * (1 + .12 * Math.sin(Math.PI * u));
+      rr(fx - fs / 2, fy - fs / 2, fs, fs, rad);
+      ctx.fill();
+    }
+    var fc = 0, rl = ripples.length;
+    ctx.fillStyle = rgba(GREEN, 1);
+    ctx.beginPath();
+    for (i = 0; i < N; i++) {
+      if (t < landT[i]) continue;
+      var hx = G.nx + (col[i] + .5) * p, hy = G.ny + (row[i] + .5) * p, px = hx + offX[i], py = hy + offY[i];
+      for (var m = 0; m < rl; m++) {
+        var rpl = ripples[m], age = (clock - rpl.t0) / 1e3;
+        if (age > 2.4) continue;
+        var dx = hx - rpl.x, dy = hy - rpl.y, dd = Math.sqrt(dx * dx + dy * dy) || 1;
+        var ph = dd - 340 * sc * age, w = 45 * sc;
+        var amp = Math.exp(-(ph * ph) / (2 * w * w)) * Math.exp(-age * 1.3) * p * .7;
+        px += dx / dd * amp;
+        py += dy / dd * amp;
+      }
+      var lt = t - landT[i];
+      if (lt < 420) {
+        scratchI[fc] = i;
+        scratchA[fc] = px;
+        scratchB[fc] = py;
+        scratchC[fc] = lt;
+        fc++;
+        continue;
+      }
+      addRR(px - s / 2, py - s / 2, s, rad);
+    }
+    ctx.fill();
+    for (k = 0; k < fc; k++) {
+      var kk = scratchC[k] / 420, ss = s * (1 + .26 * Math.sin(Math.PI * Math.min(1, scratchC[k] / 330)));
+      ctx.fillStyle = rgba(GREEN, 1);
+      ctx.beginPath();
+      addRR(scratchA[k] - ss / 2, scratchB[k] - ss / 2, ss, rad);
+      ctx.fill();
+      var ring = s * (1.15 + .9 * kk);
+      ctx.strokeStyle = rgba(GREEN, .5 * (1 - kk));
+      ctx.lineWidth = 1.5;
+      rr(scratchA[k] - ring / 2, scratchB[k] - ring / 2, ring, ring, rad * 1.4);
+      ctx.stroke();
+    }
+    var sp = (t - T.scan0) / T.scanDur;
+    if (sp > 0 && sp < 1.06) {
+      var sx = G.ox + clamp(sp, 0, 1) * gw, tw = Math.min(44, sx - G.ox);
+      if (tw > 0) {
+        var gr = ctx.createLinearGradient(sx - tw, 0, sx, 0);
+        gr.addColorStop(0, rgba(INK, 0));
+        gr.addColorStop(1, rgba(INK, .07));
+        ctx.fillStyle = gr;
+        ctx.fillRect(sx - tw, G.oy - ins, tw, gh + 2 * ins);
+      }
+      ctx.fillStyle = rgba(INK, .55 * (sp > 1 ? 1 - (sp - 1) / .06 : 1));
+      ctx.fillRect(sx - .5, G.oy - ins - 6, 1, gh + 2 * ins + 12);
+    }
+    syncDom(landed, swp);
+  }
+  onTheme = function() {
+    readTokens();
+    if (G.w) draw();
+  };
+  function physics(dt) {
+    var p = G.pitch, R = p * 7, f60 = dt / 16.67, active = false, damp = Math.pow(.84, f60);
+    for (var i = 0; i < N; i++) {
+      if (t < landT[i]) {
+        offX[i] = offY[i] = velX[i] = velY[i] = 0;
+        continue;
+      }
+      if (ptr.on && fine) {
+        var hx = G.nx + (col[i] + .5) * p + offX[i], hy = G.ny + (row[i] + .5) * p + offY[i];
+        var dx = hx - ptr.x, dy = hy - ptr.y, d2 = dx * dx + dy * dy;
+        if (d2 < R * R) {
+          var d = Math.sqrt(d2) || 1, f = 1 - d / R;
+          f = f * f * p * .18 * f60;
+          velX[i] += dx / d * f;
+          velY[i] += dy / d * f;
+        }
+      }
+      velX[i] -= offX[i] * .09 * f60;
+      velY[i] -= offY[i] * .09 * f60;
+      velX[i] *= damp;
+      velY[i] *= damp;
+      offX[i] += velX[i] * f60;
+      offY[i] += velY[i] * f60;
+      var mv = Math.abs(velX[i]) > .02 || Math.abs(velY[i]) > .02, away = Math.abs(offX[i]) > .02 || Math.abs(offY[i]) > .02;
+      if (mv || away && !ptr.on) active = true; else if (!away) {
+        offX[i] = offY[i] = velX[i] = velY[i] = 0;
+      }
+    }
+    return active;
+  }
+  function frame(now) {
+    raf = 0;
+    var dt = last ? Math.min(now - last, 50) : 16.7;
+    last = now;
+    clock += dt;
+    if (animating) {
+      t += dt;
+      if (t >= END) {
+        t = END;
+        animating = false;
+      }
+    }
+    var act = physics(dt);
+    if (ripples.length) ripples = ripples.filter(function(r) {
+      return clock - r.t0 < 2400;
+    });
+    draw();
+    if (animating || act || ripples.length) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  function kick() {
+    if (!raf && vis && pageVis && !reduce) {
+      last = 0;
+      raf = requestAnimationFrame(frame);
+    }
+  }
+  function stopLoop() {
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    last = 0;
+  }
+  function start() {
+    t = 0;
+    animating = true;
+    ripples = [];
+    for (var i = 0; i < N; i++) offX[i] = offY[i] = velX[i] = velY[i] = 0;
+    lastN = -1;
+    lastSw = "";
+    lastOn = "";
+    kick();
+  }
+  if (!layout()) return;
+  if (reduce) {
+    t = END;
+    draw();
+    replay.hidden = true;
+  } else {
+    t = 0;
+    draw();
+    if (hasIO) {
+      new IntersectionObserver(function(es) {
+        vis = es[0].isIntersecting;
+        if (vis) {
+          if (!started) {
+            started = true;
+            start();
+          } else kick();
+        } else stopLoop();
+      }, {
+        threshold: .2
+      }).observe(stage);
+    } else {
+      started = true;
+      start();
+    }
+    document.addEventListener("visibilitychange", function() {
+      pageVis = !document.hidden;
+      if (pageVis) kick(); else stopLoop();
+    });
+    replay.addEventListener("click", function() {
+      started = true;
+      start();
+    });
+    if (fine) {
+      stage.addEventListener("pointermove", function(e) {
+        var r = cv.getBoundingClientRect();
+        ptr.x = e.clientX - r.left;
+        ptr.y = e.clientY - r.top;
+        ptr.on = true;
+        kick();
+      });
+      stage.addEventListener("pointerleave", function() {
+        ptr.on = false;
+        kick();
+      });
+    }
+    var down = null;
+    stage.addEventListener("pointerdown", function(e) {
+      if (e.target.closest && e.target.closest("button, a")) return;
+      down = {
+        x: e.clientX,
+        y: e.clientY,
+        t: performance.now()
+      };
+    });
+    stage.addEventListener("pointerup", function(e) {
+      if (!down) return;
+      var dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (dx * dx + dy * dy < 100 && performance.now() - down.t < 600) {
+        var r = cv.getBoundingClientRect();
+        ripples.push({
+          x: e.clientX - r.left,
+          y: e.clientY - r.top,
+          t0: clock
+        });
+        if (ripples.length > 4) ripples.shift();
+        kick();
+      }
+      down = null;
+    });
+    stage.addEventListener("pointercancel", function() {
+      down = null;
+    });
+  }
+  function onResize() {
+    if (layout()) {
+      draw();
+    }
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(onResize).observe(stage); else window.addEventListener("resize", onResize);
+})();
+</script>
+<script src="assets/story.js"></script>
+<script src="assets/story-anim.js"></script>
+<script src="assets/topbar.js"></script>
+<script src="assets/bg.js"></script>
+<script src="assets/bg-v3.js"></script>
+<script>
+PFBG.defaultId = "glow";
+</script>
+</body>
+</html>
