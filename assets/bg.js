@@ -165,7 +165,7 @@
   var HAS_LVH = !!(window.CSS && CSS.supports && CSS.supports("height", "100lvh"));
   var raf = 0, nextDue = 0, last = 0, clock = 0, hold = null, level = 0, errs = 0, thSum = 0, thN = 0;
   var strength = "normal", motionPref = null, motion = "on", reducedPref = false;
-  var rmq = mq("(prefers-reduced-motion: reduce)"), fcq = mq("(forced-colors: active)");
+  var rmq = mq("(prefers-reduced-motion: reduce)"), fcq = mq("(forced-colors: active)"), phq = mq("(max-width: 860px)");
   var ptr = {
     x: -9999,
     y: -9999,
@@ -463,7 +463,7 @@
     koRaf = requestAnimationFrame(function koFrame() {
       koRaf = 0;
       if (!cur) return;
-      if (koMode === "overlay") koSync(); else if (isStatic() || !raf) redraw();
+      if (koMode === "overlay") koSync(); else if ((isStatic() || !raf) && !(phq && phq.matches && !cur.def.knock)) redraw();
     });
   }
   function updateContent() {
@@ -721,7 +721,7 @@
     });
   }
   function calcMotion() {
-    return motionPref || (reducedPref ? "paused" : "on");
+    return phq && phq.matches ? "paused" : motionPref || (reducedPref ? "paused" : "on");
   }
   function applyMotion() {
     motion = calcMotion();
